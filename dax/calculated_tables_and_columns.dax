@@ -1,0 +1,52 @@
+// Recruitment Channel Value — calculated tables and columns
+
+// ---------- DimDate[Timeline Month] (calculated column) ----------
+DimDate[Timeline Month] =
+MONTH(DimDate[Date])
+
+// ---------- DimLocation[Map Latitude] (calculated column) ----------
+DimLocation[Map Latitude] =
+SWITCH(DimLocation[City],"Berlin",52.52437,"Madrid",40.4165,"Riga",56.946,"Warsaw",52.22977,BLANK())
+
+// ---------- DimLocation[Map Longitude] (calculated column) ----------
+DimLocation[Map Longitude] =
+SWITCH(DimLocation[City],"Berlin",13.41053,"Madrid",-3.70256,"Riga",24.10589,"Warsaw",21.01178,BLANK())
+
+// ---------- FactRecruitment[UI Map City Source Caption] (calculated column) ----------
+FactRecruitment[UI Map City Source Caption] =
+RELATED(DimLocation[City]) & UNICHAR(160) & "|" & UNICHAR(160) & SUBSTITUTE(RELATED(DimChannel[ChannelGroup])," ",UNICHAR(160))
+
+// ---------- Recruitment Measures (calculated table) ----------
+Recruitment Measures =
+ROW("_MeasureContainer", BLANK())
+
+// ---------- Scenario Budget Change (calculated table) ----------
+Scenario Budget Change =
+SELECTCOLUMNS(GENERATESERIES(-30,50,5),"Budget Change %",DIVIDE([Value],100))
+
+// ---------- Scenario Retention Change (calculated table) ----------
+Scenario Retention Change =
+SELECTCOLUMNS(GENERATESERIES(-10,10,1),"Retention Change pp",[Value])
+
+// ---------- Scenario Horizon (calculated table) ----------
+Scenario Horizon =
+VAR ScenarioAsOf=MAX(FactRecruitment[CloseDate]) VAR ScenarioFirstMonth=DATE(YEAR(ScenarioAsOf),MONTH(ScenarioAsOf),1) RETURN ADDCOLUMNS(GENERATESERIES(1,12,1),"Month Start",EDATE(ScenarioFirstMonth,[Value]),"Year",YEAR(EDATE(ScenarioFirstMonth,[Value])),"Timeline Month",MONTH(EDATE(ScenarioFirstMonth,[Value])),"Month Label",FORMAT(EDATE(ScenarioFirstMonth,[Value]),"MMM yyyy"))
+
+// ---------- Timeline Metric (calculated table) ----------
+Timeline Metric =
+{
+    ("Hires", NAMEOF('Recruitment Measures'[Reported Hires]), 0),
+    ("Spend", NAMEOF('Recruitment Measures'[Recruitment Spend]), 1),
+    ("Applicants", NAMEOF('Recruitment Measures'[Total Applicants]), 2),
+    ("Qualified", NAMEOF('Recruitment Measures'[Qualified Applicants]), 3),
+    ("Interviews", NAMEOF('Recruitment Measures'[Interviewed Candidates]), 4),
+    ("Offers", NAMEOF('Recruitment Measures'[Offers]), 5),
+    ("Retained hires", NAMEOF('Recruitment Measures'[180-Day Retained Hires]), 6)
+}
+
+// ---------- Cohort View (calculated table) ----------
+Cohort View =
+{
+    ("Eligible", NAMEOF('Recruitment Measures'[180-Day Eligible Hires]), 0),
+    ("Retained", NAMEOF('Recruitment Measures'[180-Day Retained Hires]), 1)
+}

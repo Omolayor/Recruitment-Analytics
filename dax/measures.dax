@@ -1,0 +1,1153 @@
+// Recruitment Channel Value — DAX measures used by the report
+// 156 of 380 measures in the model: every measure a visual, field parameter or another used measure depends on.
+
+// ===================== 01 Volume =====================
+MEASURE 'Recruitment Measures'[Total Applicants] =
+    SUM(FactRecruitment[Applicants])
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[Qualified Applicants] =
+    SUM(FactRecruitment[QualifiedApplicants])
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[Interviewed Candidates] =
+    SUM(FactRecruitment[InterviewedCandidates])
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[Offers] =
+    SUM(FactRecruitment[Offers])
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[Accepted Offers] =
+    SUM(FactRecruitment[AcceptedOffers])
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[Reported Hires] =
+    SUM(FactRecruitment[Hires])
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[Recruiter Hours] =
+    SUM(FactRecruitment[RecruiterHours])
+    // format: 0.0 "hours"
+
+MEASURE 'Recruitment Measures'[Total Fill Days] =
+    SUM(FactRecruitment[TotalTimeToFillDays])
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[Campaigns] =
+    DISTINCTCOUNT(FactRecruitment[CampaignID])
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[Campaign Provider Contributions] =
+    COUNTROWS(FactRecruitment)
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[Campaigns with Hires] =
+    CALCULATE([Campaigns], KEEPFILTERS(FactRecruitment[Hires]>0))
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[Active Providers] =
+    COUNTROWS(FILTER(VALUES(DimChannel[Provider]), CALCULATE(COUNTROWS(FactRecruitment))>0))
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[Active Channels] =
+    COUNTROWS(FILTER(VALUES(DimChannel[Channel]), CALCULATE(COUNTROWS(FactRecruitment))>0))
+    // format: #,0
+
+// ===================== 02 Funnel =====================
+MEASURE 'Recruitment Measures'[Qualification Rate] =
+    DIVIDE([Qualified Applicants],[Total Applicants])
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[Interview Rate from Qualified] =
+    DIVIDE([Interviewed Candidates],[Qualified Applicants])
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[Offer Rate from Interviewed] =
+    DIVIDE([Offers],[Interviewed Candidates])
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[Offer Acceptance Rate] =
+    DIVIDE([Accepted Offers],[Offers])
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[Hire Rate from Accepted Offers] =
+    DIVIDE([Reported Hires],[Accepted Offers])
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[Applicant to Hire Rate] =
+    DIVIDE([Reported Hires],[Total Applicants])
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[Qualified Applicant to Hire Rate] =
+    DIVIDE([Reported Hires],[Qualified Applicants])
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[Campaign Hiring Success Rate] =
+    DIVIDE([Campaigns with Hires],[Campaigns])
+    // format: 0.0%;(0.0%);0.0%
+
+// ===================== 03 Cost\Composition =====================
+MEASURE 'Recruitment Measures'[Advertising Cost Share] =
+    DIVIDE([Advertising Cost],[Recruitment Spend])
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[Agency Fees Share] =
+    DIVIDE([Agency Fees],[Recruitment Spend])
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[Referral Bonuses Share] =
+    DIVIDE([Referral Bonuses],[Recruitment Spend])
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[Internal Recruitment Cost Share] =
+    DIVIDE([Internal Recruitment Cost],[Recruitment Spend])
+    // format: 0.0%;(0.0%);0.0%
+
+// ===================== 03 Cost\Efficiency =====================
+MEASURE 'Recruitment Measures'[Cost per Applicant] =
+    DIVIDE([Recruitment Spend],[Total Applicants])
+    // format: €#,0.00;(€#,0.00);€0.00
+
+MEASURE 'Recruitment Measures'[Cost per Qualified Applicant] =
+    DIVIDE([Recruitment Spend],[Qualified Applicants])
+    // format: €#,0.00;(€#,0.00);€0.00
+
+MEASURE 'Recruitment Measures'[Cost per Interviewed Candidate] =
+    DIVIDE([Recruitment Spend],[Interviewed Candidates])
+    // format: €#,0.00;(€#,0.00);€0.00
+
+MEASURE 'Recruitment Measures'[Cost per Hire] =
+    DIVIDE([Recruitment Spend],[Reported Hires])
+    // format: €#,0.00;(€#,0.00);€0.00
+
+MEASURE 'Recruitment Measures'[Hires per EUR 1000] =
+    DIVIDE([Reported Hires],[Recruitment Spend])*1000
+    // format: 0.00
+
+MEASURE 'Recruitment Measures'[Applicants per Hire] =
+    DIVIDE([Total Applicants],[Reported Hires])
+    // format: 0.00
+
+// ===================== 03 Cost\Totals =====================
+MEASURE 'Recruitment Measures'[Recruitment Spend] =
+    SUM(FactRecruitment[TotalCostEUR])
+    // format: €#,0.00;(€#,0.00);€0.00
+
+MEASURE 'Recruitment Measures'[Advertising Cost] =
+    SUM(FactRecruitment[AdvertisingCostEUR])
+    // format: €#,0.00;(€#,0.00);€0.00
+
+MEASURE 'Recruitment Measures'[Agency Fees] =
+    SUM(FactRecruitment[AgencyFeesEUR])
+    // format: €#,0.00;(€#,0.00);€0.00
+
+MEASURE 'Recruitment Measures'[Referral Bonuses] =
+    SUM(FactRecruitment[ReferralBonusesEUR])
+    // format: €#,0.00;(€#,0.00);€0.00
+
+MEASURE 'Recruitment Measures'[Internal Recruitment Cost] =
+    SUM(FactRecruitment[InternalRecruitmentCostEUR])
+    // format: €#,0.00;(€#,0.00);€0.00
+
+// ===================== 04 Hiring Speed =====================
+MEASURE 'Recruitment Measures'[Average Time to Fill] =
+    DIVIDE([Total Fill Days],[Reported Hires])
+    // format: 0.0 "days"
+
+MEASURE 'Recruitment Measures'[Recruiter Hours per Hire] =
+    DIVIDE([Recruiter Hours],[Reported Hires])
+    // format: 0.0 "hours"
+
+// ===================== 05 Quality - 90 Days =====================
+MEASURE 'Recruitment Measures'[90-Day Eligible Hires] =
+    CALCULATE(SUM(FactRecruitment[Eligible90Hires]),KEEPFILTERS(FactRecruitment[Mature90]=1))
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[90-Day Passed Probation] =
+    CALCULATE(SUM(FactRecruitment[PassedProbation90]),KEEPFILTERS(FactRecruitment[Mature90]=1))
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[90-Day Early Leavers] =
+    CALCULATE(SUM(FactRecruitment[EarlyLeavers90]),KEEPFILTERS(FactRecruitment[Mature90]=1))
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[90-Day Cohort Coverage] =
+    DIVIDE([90-Day Eligible Hires],[Reported Hires])
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[90-Day Not Yet Eligible Hires] =
+    IF(NOT ISBLANK([Reported Hires]),[Reported Hires]-COALESCE([90-Day Eligible Hires],0))
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[90-Day Probation Pass Rate] =
+    DIVIDE([90-Day Passed Probation],[90-Day Eligible Hires])
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[90-Day Early Leaver Rate] =
+    DIVIDE([90-Day Early Leavers],[90-Day Eligible Hires])
+    // format: 0.0%;(0.0%);0.0%
+
+// ===================== 06 Retention - 180 Days =====================
+MEASURE 'Recruitment Measures'[180-Day Eligible Hires] =
+    CALCULATE(SUM(FactRecruitment[Eligible180Hires]),KEEPFILTERS(FactRecruitment[Mature180]=1))
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[180-Day Retained Hires] =
+    CALCULATE(SUM(FactRecruitment[Retained180]),KEEPFILTERS(FactRecruitment[Mature180]=1))
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[180-Day Successful Hires] =
+    CALCULATE(SUM(FactRecruitment[Successful180]),KEEPFILTERS(FactRecruitment[Mature180]=1))
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[Performance Rated Hires] =
+    CALCULATE(SUM(FactRecruitment[PerformanceRatedHires]),KEEPFILTERS(FactRecruitment[Mature180]=1))
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[Performance Score Total] =
+    CALCULATE(SUM(FactRecruitment[PerformanceScoreTotal]),KEEPFILTERS(FactRecruitment[Mature180]=1))
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[180-Day Cohort Coverage] =
+    DIVIDE([180-Day Eligible Hires],[Reported Hires])
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[180-Day Not Yet Eligible Hires] =
+    IF(NOT ISBLANK([Reported Hires]),[Reported Hires]-COALESCE([180-Day Eligible Hires],0))
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[180-Day Mature Cohort Spend] =
+    CALCULATE([Recruitment Spend],KEEPFILTERS(FactRecruitment[Mature180]=1))
+    // format: €#,0.00;(€#,0.00);€0.00
+
+MEASURE 'Recruitment Measures'[180-Day Retention Rate] =
+    DIVIDE([180-Day Retained Hires],[180-Day Eligible Hires])
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[180-Day Success Rate] =
+    DIVIDE([180-Day Successful Hires],[180-Day Eligible Hires])
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[Performance Rating Coverage of Retained] =
+    DIVIDE([Performance Rated Hires],[180-Day Retained Hires])
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[Average Performance Score] =
+    DIVIDE([Performance Score Total],[Performance Rated Hires])
+    // format: 0.00
+
+MEASURE 'Recruitment Measures'[Cost per 180-Day Retained Hire] =
+    DIVIDE([180-Day Mature Cohort Spend],[180-Day Retained Hires])
+    // format: €#,0.00;(€#,0.00);€0.00
+
+// ===================== 07 Source Performance\Contribution =====================
+MEASURE 'Recruitment Measures'[Hire Share of Selected Sources] =
+    DIVIDE([Reported Hires],CALCULATE([Reported Hires],ALLSELECTED(DimChannel)))
+    // format: 0.0%;(0.0%);0.0%
+
+MEASURE 'Recruitment Measures'[Spend Share of Selected Sources] =
+    DIVIDE([Recruitment Spend],CALCULATE([Recruitment Spend],ALLSELECTED(DimChannel)))
+    // format: 0.0%;(0.0%);0.0%
+
+// ===================== 10 Provider Mix Comparison =====================
+MEASURE 'Recruitment Measures'[Mix - Peer Cell Cost per Hire] =
+    VAR SelectedProvider=SELECTEDVALUE(DimChannel[Provider])
+    VAR SelectedGroup=SELECTEDVALUE(DimChannel[ChannelGroup])
+    RETURN IF(HASONEVALUE(DimChannel[Provider]),CALCULATE([Cost per Hire],REMOVEFILTERS(DimChannel),DimChannel[ChannelGroup]=SelectedGroup,DimChannel[Provider]<>SelectedProvider))
+    // format: €#,0.00
+
+MEASURE 'Recruitment Measures'[Mix - Comparable Spend] =
+    IF(HASONEVALUE(DimChannel[Provider]),SUMX(SUMMARIZE(FactRecruitment,DimRole[RoleKey],DimLocation[LocationKey]),VAR PeerCost=CALCULATE([Mix - Peer Cell Cost per Hire]) RETURN IF(NOT ISBLANK(PeerCost) && PeerCost>0,CALCULATE([Recruitment Spend]))))
+    // format: €#,0.00
+
+MEASURE 'Recruitment Measures'[Mix - Expected Peer Spend] =
+    IF(HASONEVALUE(DimChannel[Provider]),SUMX(SUMMARIZE(FactRecruitment,DimRole[RoleKey],DimLocation[LocationKey]),VAR PeerCost=CALCULATE([Mix - Peer Cell Cost per Hire]) RETURN IF(NOT ISBLANK(PeerCost) && PeerCost>0,CALCULATE([Reported Hires])*PeerCost)))
+    // format: €#,0.00
+
+MEASURE 'Recruitment Measures'[Mix - Comparable Hires] =
+    IF(HASONEVALUE(DimChannel[Provider]),SUMX(SUMMARIZE(FactRecruitment,DimRole[RoleKey],DimLocation[LocationKey]),VAR PeerCost=CALCULATE([Mix - Peer Cell Cost per Hire]) RETURN IF(NOT ISBLANK(PeerCost) && PeerCost>0,CALCULATE([Reported Hires]))))
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[Mix - Spend Coverage] =
+    IF(HASONEVALUE(DimChannel[Provider]),DIVIDE([Mix - Comparable Spend],[Recruitment Spend]))
+    // format: 0.0%
+
+MEASURE 'Recruitment Measures'[Mix - Cost Index] =
+    IF(HASONEVALUE(DimChannel[Provider]),DIVIDE([Mix - Comparable Spend],[Mix - Expected Peer Spend]))
+    // format: 0.00"x"
+
+MEASURE 'Recruitment Measures'[Mix - Peer Cost per Hire] =
+    DIVIDE([Mix - Expected Peer Spend],[Mix - Comparable Hires])
+    // format: €#,0.00
+
+MEASURE 'Recruitment Measures'[Mix - Peer Parity] =
+    IF([Mix - Comparable Provider Count]>0,1)
+    // format: 0.00
+
+MEASURE 'Recruitment Measures'[Mix - Comparable Provider Count] =
+    COALESCE(COUNTROWS(FILTER(VALUES(DimChannel[Provider]),NOT ISBLANK(CALCULATE([Mix - Cost Index])))),0)
+    // format: #,0
+
+// ===================== 12 Salary Context =====================
+MEASURE 'Recruitment Measures'[Salary - Reference Hires] =
+    SUMX(FILTER(FactRecruitment,FactRecruitment[Hires] > 0 && RELATED(DimRole[TypicalSalaryEUR]) > 0 && RELATED(DimLocation[SalaryFactor]) > 0),FactRecruitment[Hires])
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[Salary - Base Exposure] =
+    SUMX(FILTER(FactRecruitment,FactRecruitment[Hires] > 0 && RELATED(DimRole[TypicalSalaryEUR]) > 0 && RELATED(DimLocation[SalaryFactor]) > 0),FactRecruitment[Hires] * RELATED(DimRole[TypicalSalaryEUR]))
+    // format: €#,0
+
+MEASURE 'Recruitment Measures'[Salary - Local Exposure] =
+    SUMX(FILTER(FactRecruitment,FactRecruitment[Hires] > 0 && RELATED(DimRole[TypicalSalaryEUR]) > 0 && RELATED(DimLocation[SalaryFactor]) > 0),FactRecruitment[Hires] * RELATED(DimRole[TypicalSalaryEUR]) * RELATED(DimLocation[SalaryFactor]))
+    // format: €#,0
+
+MEASURE 'Recruitment Measures'[Salary - Base Reference] =
+    DIVIDE([Salary - Base Exposure],[Salary - Reference Hires])
+    // format: €#,0
+
+MEASURE 'Recruitment Measures'[Salary - Local Reference] =
+    DIVIDE([Salary - Local Exposure],[Salary - Reference Hires])
+    // format: €#,0
+
+MEASURE 'Recruitment Measures'[Salary - Weighted Location Factor] =
+    DIVIDE(SUMX(FILTER(FactRecruitment,FactRecruitment[Hires] > 0 && RELATED(DimRole[TypicalSalaryEUR]) > 0 && RELATED(DimLocation[SalaryFactor]) > 0),FactRecruitment[Hires] * RELATED(DimLocation[SalaryFactor])),[Salary - Reference Hires])
+    // format: 0.00"x"
+
+MEASURE 'Recruitment Measures'[Salary - Reference Coverage] =
+    DIVIDE([Salary - Reference Hires],[Reported Hires])
+    // format: 0.0%
+
+MEASURE 'Recruitment Measures'[Salary - Local Adjustment] =
+    IF([Salary - Base Reference] > 0, DIVIDE([Salary - Local Reference],[Salary - Base Reference]) - 1)
+    // format: +0.0%;-0.0%;0.0%
+
+MEASURE 'Recruitment Measures'[Salary - Agency Reference Hires] =
+    SUMX(FILTER(FactRecruitment,FactRecruitment[Hires] > 0 && RELATED(DimRole[TypicalSalaryEUR]) > 0 && RELATED(DimLocation[SalaryFactor]) > 0 && RELATED(DimChannel[Channel]) = "Agency"),FactRecruitment[Hires])
+    // format: #,0
+
+MEASURE 'Recruitment Measures'[Salary - Agency Local Exposure] =
+    SUMX(FILTER(FactRecruitment,FactRecruitment[Hires] > 0 && RELATED(DimRole[TypicalSalaryEUR]) > 0 && RELATED(DimLocation[SalaryFactor]) > 0 && RELATED(DimChannel[Channel]) = "Agency"),FactRecruitment[Hires] * RELATED(DimRole[TypicalSalaryEUR]) * RELATED(DimLocation[SalaryFactor]))
+    // format: €#,0
+
+MEASURE 'Recruitment Measures'[Salary - Supported Agency Fees] =
+    SUMX(FILTER(FactRecruitment,FactRecruitment[Hires] > 0 && RELATED(DimRole[TypicalSalaryEUR]) > 0 && RELATED(DimLocation[SalaryFactor]) > 0 && RELATED(DimChannel[Channel]) = "Agency"),FactRecruitment[AgencyFeesEUR])
+    // format: €#,0
+
+MEASURE 'Recruitment Measures'[Salary - Implied Agency Fee Rate] =
+    DIVIDE([Salary - Supported Agency Fees],[Salary - Agency Local Exposure])
+    // format: 0.0%
+
+MEASURE 'Recruitment Measures'[Salary - Agency Local Reference] =
+    DIVIDE([Salary - Agency Local Exposure],[Salary - Agency Reference Hires])
+    // format: €#,0
+
+// ===================== Dashboard / Conditional Formatting =====================
+MEASURE 'Recruitment Measures'[UI - City Cost Shade] =
+    VAR MetricValue=[Cost per Hire]
+    VAR CityValues=FILTER(ADDCOLUMNS(ALLSELECTED(DimLocation[City]),"__v",CALCULATE([Cost per Hire])),NOT ISBLANK([__v]))
+    VAR Smallest=MINX(CityValues,[__v])
+    VAR Largest=MAXX(CityValues,[__v])
+    VAR Position=DIVIDE(MetricValue-Smallest,Largest-Smallest)
+    RETURN IF(ISBLANK(MetricValue),BLANK(),IF(Largest=Smallest,"#F7F2F6",SWITCH(TRUE(),Position>=0.75,"#F3D7EA",Position>=0.5,"#F7E4F0",Position>=0.25,"#FAEFF6","#FEFBFD")))
+
+MEASURE 'Recruitment Measures'[UI - City Retention Shade] =
+    VAR MetricValue=[180-Day Retention Rate]
+    VAR CityValues=FILTER(ADDCOLUMNS(ALLSELECTED(DimLocation[City]),"__v",CALCULATE([180-Day Retention Rate])),NOT ISBLANK([__v]))
+    VAR Smallest=MINX(CityValues,[__v])
+    VAR Largest=MAXX(CityValues,[__v])
+    VAR Position=DIVIDE(MetricValue-Smallest,Largest-Smallest)
+    RETURN IF(ISBLANK(MetricValue),BLANK(),IF(Largest=Smallest,"#F7F2F6",SWITCH(TRUE(),Position>=0.75,"#DFC5E6",Position>=0.5,"#EBDDEF",Position>=0.25,"#F1E8F4","#FAF7FB")))
+
+// ===================== Dashboard / HTML Components =====================
+MEASURE 'Recruitment Measures'[UI - Salary Context Cards HTML] =
+    VAR RefSalary = [Salary - Local Reference]
+    VAR Adj = [Salary - Local Adjustment]
+    VAR Fee = [Salary - Implied Agency Fee Rate]
+    VAR H = [Salary - Reference Hires]
+    VAR AH = [Salary - Agency Reference Hires]
+    VAR Coverage = [Salary - Reference Coverage]
+    VAR S = IF(ISBLANK(RefSalary), "—", FORMAT(RefSalary, "€#,0"))
+    VAR A = IF(ISBLANK(Adj), "—", FORMAT(Adj, "+0.0%;-0.0%;0.0%"))
+    VAR F = IF(ISBLANK(Fee), "—", FORMAT(Fee, "0.0%"))
+    VAR HC = IF(ISBLANK(Coverage), "No hires in this selection", FORMAT(H,"#,0") & " hires · " & FORMAT(Coverage,"0.0%") & " reference coverage")
+    VAR AC = IF(ISBLANK(AH), "No agency hires in this selection", FORMAT(AH,"#,0") & " agency hires · imported fees")
+    RETURN
+    "<style>.sal{display:flex;gap:14px;font-family:Segoe UI,Arial;color:#222831;height:64px;background:#FFFFFF;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box}.sal section{flex:1;min-width:0;padding:4px 12px;background:#FFFFFF;border-radius:0px;box-sizing:border-box}.sal section:last-child{background:#15173D;color:#FFF}.sal label{display:block;margin:0;padding:0;font-size:14px;line-height:16px;white-space:nowrap}.sal strong{display:block;margin:0;padding:0;font-size:22px;font-weight:500;line-height:24px}.sal small{display:block;margin:0;padding:0;font-size:12px;line-height:14px;white-space:nowrap}.sal section:last-child small{color:#F1E9E9}</style><div class='sal'><section><label>Local salary reference · €/year</label><strong>" & S & "</strong><small>" & HC & "</small></section><section><label>Location effect on salary reference</label><strong>" & A & "</strong><small>Versus the same hires at base role salaries</small></section><section><label>Implied agency fee / salary reference</label><strong>" & F & "</strong><small>" & AC & "</small></section></div>"
+
+// ===================== Dashboard / Live drill headings =====================
+MEASURE 'Recruitment Measures'[UI - Live Drill - Time Fill Heading HTML] =
+    VAR AtRole=ISFILTERED(DimRole[RoleTitle])
+    VAR AtFamily=ISFILTERED(DimRole[RoleFamily])
+    VAR AtDepartment=ISFILTERED(DimRole[Department])
+    VAR LevelName=SWITCH(TRUE(),AtRole || AtFamily,"role",AtDepartment,"role family","department")
+    VAR ParentName=SWITCH(TRUE(),AtRole,SELECTEDVALUE(DimRole[RoleTitle],"selected roles"),AtFamily,SELECTEDVALUE(DimRole[RoleFamily],"selected families"),AtDepartment,SELECTEDVALUE(DimRole[Department],"selected departments"),BLANK())
+    VAR ShortParent=IF(LEN(ParentName)>26,LEFT(ParentName,25)&UNICHAR(8230),ParentName)
+    VAR HeadingText="Time to fill by " & LevelName & IF(NOT ISBLANK(ShortParent)," | " & ShortParent,"")
+    VAR SafeHeading=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(HeadingText,"&","&amp;"),"<","&lt;"),">","&gt;")
+    RETURN "<div role='heading' aria-level='3' style='box-sizing:border-box;width:100%;height:28px;line-height:26px;margin:0;padding:0;background:#FFFFFF;color:#222831;font-family:Segoe UI,Arial,sans-serif;font-size:16pt;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>" & SafeHeading & "</div>"
+
+MEASURE 'Recruitment Measures'[UI - Live Drill - Offer Acceptance Heading HTML] =
+    VAR AtRole=ISFILTERED(DimRole[RoleTitle])
+    VAR AtFamily=ISFILTERED(DimRole[RoleFamily])
+    VAR AtDepartment=ISFILTERED(DimRole[Department])
+    VAR LevelName=SWITCH(TRUE(),AtRole || AtFamily,"role",AtDepartment,"role family","department")
+    VAR ParentName=SWITCH(TRUE(),AtRole,SELECTEDVALUE(DimRole[RoleTitle],"selected roles"),AtFamily,SELECTEDVALUE(DimRole[RoleFamily],"selected families"),AtDepartment,SELECTEDVALUE(DimRole[Department],"selected departments"),BLANK())
+    VAR ShortParent=IF(LEN(ParentName)>26,LEFT(ParentName,25)&UNICHAR(8230),ParentName)
+    VAR HeadingText="Offer acceptance by " & LevelName & IF(NOT ISBLANK(ShortParent)," | " & ShortParent,"")
+    VAR SafeHeading=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(HeadingText,"&","&amp;"),"<","&lt;"),">","&gt;")
+    RETURN "<div role='heading' aria-level='3' style='box-sizing:border-box;width:100%;height:28px;line-height:26px;margin:0;padding:0;background:#FFFFFF;color:#222831;font-family:Segoe UI,Arial,sans-serif;font-size:16pt;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>" & SafeHeading & "</div>"
+
+MEASURE 'Recruitment Measures'[UI - Live Drill - Retention Heading HTML] =
+    VAR AtRole=ISFILTERED(DimRole[RoleTitle])
+    VAR AtFamily=ISFILTERED(DimRole[RoleFamily])
+    VAR AtDepartment=ISFILTERED(DimRole[Department])
+    VAR LevelName=SWITCH(TRUE(),AtRole || AtFamily,"role",AtDepartment,"role family","department")
+    VAR ParentName=SWITCH(TRUE(),AtRole,SELECTEDVALUE(DimRole[RoleTitle],"selected roles"),AtFamily,SELECTEDVALUE(DimRole[RoleFamily],"selected families"),AtDepartment,SELECTEDVALUE(DimRole[Department],"selected departments"),BLANK())
+    VAR ShortParent=IF(LEN(ParentName)>26,LEFT(ParentName,25)&UNICHAR(8230),ParentName)
+    VAR HeadingText="180-day retention by " & LevelName & IF(NOT ISBLANK(ShortParent)," | " & ShortParent,"")
+    VAR SafeHeading=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(HeadingText,"&","&amp;"),"<","&lt;"),">","&gt;")
+    RETURN "<div role='heading' aria-level='3' style='box-sizing:border-box;width:100%;height:28px;line-height:26px;margin:0;padding:0;background:#FFFFFF;color:#222831;font-family:Segoe UI,Arial,sans-serif;font-size:16pt;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>" & SafeHeading & "</div>"
+
+MEASURE 'Recruitment Measures'[UI - Live Drill - Performance Heading HTML] =
+    VAR AtRole=ISFILTERED(DimRole[RoleTitle])
+    VAR AtFamily=ISFILTERED(DimRole[RoleFamily])
+    VAR AtDepartment=ISFILTERED(DimRole[Department])
+    VAR LevelName=SWITCH(TRUE(),AtRole || AtFamily,"role",AtDepartment,"role family","department")
+    VAR ParentName=SWITCH(TRUE(),AtRole,SELECTEDVALUE(DimRole[RoleTitle],"selected roles"),AtFamily,SELECTEDVALUE(DimRole[RoleFamily],"selected families"),AtDepartment,SELECTEDVALUE(DimRole[Department],"selected departments"),BLANK())
+    VAR ShortParent=IF(LEN(ParentName)>26,LEFT(ParentName,25)&UNICHAR(8230),ParentName)
+    VAR HeadingText="Performance score by " & LevelName & IF(NOT ISBLANK(ShortParent)," | " & ShortParent,"")
+    VAR SafeHeading=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(HeadingText,"&","&amp;"),"<","&lt;"),">","&gt;")
+    RETURN "<div role='heading' aria-level='3' style='box-sizing:border-box;width:100%;height:28px;line-height:26px;margin:0;padding:0;background:#FFFFFF;color:#222831;font-family:Segoe UI,Arial,sans-serif;font-size:16pt;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>" & SafeHeading & "</div>"
+
+// ===================== Dashboard / Provider Watchlist =====================
+MEASURE 'Recruitment Measures'[UI - Watchlist Month Start] =
+    VAR DataEnd=CALCULATE(MAX(FactRecruitment[CloseDate]),REMOVEFILTERS())
+    VAR LastSelected=MAXX(FILTER(VALUES(DimDate[Date]),DimDate[Date]<=DataEnd),DimDate[Date])
+    RETURN IF(NOT ISBLANK(LastSelected),DATE(YEAR(LastSelected),MONTH(LastSelected),1))
+    // format: yyyy-MM-dd
+
+MEASURE 'Recruitment Measures'[UI - Watchlist Current Cost] =
+    VAR M=[UI - Watchlist Month Start]
+    RETURN IF(NOT ISBLANK(M),CALCULATE([Cost per Hire],KEEPFILTERS(DATESBETWEEN(DimDate[Date],M,EOMONTH(M,0)))))
+    // format: €#,0
+
+MEASURE 'Recruitment Measures'[UI - Watchlist Prior Cost] =
+    VAR M=[UI - Watchlist Month Start]
+    VAR E=EOMONTH(M,0)
+    VAR DataEnd=CALCULATE(MAX(FactRecruitment[CloseDate]),REMOVEFILTERS())
+    VAR DaysInScope=IF(NOT ISBLANK(M),CALCULATE(COUNTROWS(DimDate),KEEPFILTERS(DATESBETWEEN(DimDate[Date],M,E))))
+    VAR CompleteMonth=NOT ISBLANK(M) && DaysInScope=DAY(E) && E<=DataEnd
+    RETURN IF(CompleteMonth,CALCULATE([Cost per Hire],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],EDATE(M,-1),M-1)))
+    // format: €#,0
+
+MEASURE 'Recruitment Measures'[UI - Watchlist Change] =
+    VAR C=[UI - Watchlist Current Cost]
+    VAR P=[UI - Watchlist Prior Cost]
+    RETURN IF(NOT ISBLANK(C) && NOT ISBLANK(P) && P<>0,DIVIDE(C-P,ABS(P)))
+    // format: +0.0%;-0.0%;0.0%
+
+MEASURE 'Recruitment Measures'[UI - Watchlist Color] =
+    VAR D=[UI - Watchlist Change]
+    RETURN SWITCH(TRUE(),ISBLANK(D),"#7C8493",ABS(D)<0.0000000001,"#7C8493",D<0,"#2B8069","#B6465E")
+
+MEASURE 'Recruitment Measures'[UI - Watchlist MoM HTML] =
+    VAR D=[UI - Watchlist Change]
+    VAR Ink=[UI - Watchlist Color]
+    VAR Dir=IF(ISBLANK(D) || ABS(D)<0.0000000001,0,SIGN(D))
+    VAR Arrow=SWITCH(Dir,1,"M3 15 H8 Q11 15 13 12 L21 4 M15 4 H21 V10",-1,"M3 3 H8 Q11 3 13 6 L21 14 M15 14 H21 V8","M3 9 H21")
+    VAR Label=IF(ISBLANK(D),"— N/A",IF(ABS(D)>0 && ABS(D)<0.0005,"<0.1%",FORMAT(D,"+0.0%;-0.0%;0.0%","en-US")))
+    RETURN "<span style='display:flex;gap:4px;align-items:center;justify-content:flex-end;color:" & Ink & ";font-size:14px;font-weight:600;white-space:nowrap'>" & IF(ISBLANK(D),"","<svg xmlns='http://www.w3.org/2000/svg' width='17' height='14' viewBox='0 0 24 18'><path d='" & Arrow & "' stroke='" & Ink & "' stroke-width='2.3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>") & Label & "</span>"
+
+MEASURE 'Recruitment Measures'[UI - Watchlist Spark SVG] =
+    VAR M=[UI - Watchlist Month Start]
+    VAR Points=ADDCOLUMNS(GENERATESERIES(0,5,1),"__v",VAR I=[Value] VAR B=EDATE(M,I-5) RETURN IF(NOT ISBLANK(M),IF(I=5,[UI - Watchlist Current Cost],CALCULATE([Cost per Hire],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],B,EOMONTH(B,0))))))
+    VAR Supported=FILTER(Points,NOT ISBLANK([__v]))
+    VAR VMin=MINX(Supported,[__v])
+    VAR VMax=MAXX(Supported,[__v])
+    VAR Ink=[UI - Watchlist Color]
+    VAR Segments=CONCATENATEX(Points,VAR I=[Value] VAR V=[__v] VAR PV=MAXX(FILTER(Points,[Value]=I-1),[__v]) VAR X=8+20*I VAR PX=X-20 VAR Y=IF(VMax=VMin,27,46-DIVIDE(V-VMin,VMax-VMin)*38) VAR PY=IF(VMax=VMin,27,46-DIVIDE(PV-VMin,VMax-VMin)*38) RETURN IF(I>0 && NOT ISBLANK(V) && NOT ISBLANK(PV),"<line x1='" & FORMAT(PX,"0.0","en-US") & "' y1='" & FORMAT(PY,"0.0","en-US") & "' x2='" & FORMAT(X,"0.0","en-US") & "' y2='" & FORMAT(Y,"0.0","en-US") & "' stroke='" & Ink & "' stroke-width='2' stroke-linecap='round'/>"),"",[Value],ASC)
+    VAR Dots=CONCATENATEX(Supported,VAR I=[Value] VAR Y=IF(VMax=VMin,27,46-DIVIDE([__v]-VMin,VMax-VMin)*38) RETURN "<circle cx='" & FORMAT(8+20*I,"0.0","en-US") & "' cy='" & FORMAT(Y,"0.0","en-US") & "' r='" & IF(I=5,"3","1.7") & "' fill='" & Ink & "'/>","",[Value],ASC)
+    RETURN "<svg xmlns='http://www.w3.org/2000/svg' width='116' height='54' viewBox='0 0 116 54' role='img' aria-label='Six calendar months of cost per hire; gaps mean no hires; each row has its own scale'><line x1='8' y1='48' x2='108' y2='48' stroke='#DFD8E3' stroke-width='1'/>" & IF(COUNTROWS(Supported)>0,Segments & Dots,"<text x='58' y='29' text-anchor='middle' font-family='Segoe UI,Arial' font-size='12' fill='#7C8493'>No hires</text>") & "</svg>"
+
+MEASURE 'Recruitment Measures'[UI - Watchlist HTML] =
+    VAR EligibleProviders=FILTER(ADDCOLUMNS(VALUES(DimChannel[Provider]),"__Spend",CALCULATE([Recruitment Spend])),[__Spend]>0)
+    VAR Shortlist=TOPN(5,EligibleProviders,[__Spend],DESC,DimChannel[Provider],ASC)
+    VAR M=[UI - Watchlist Month Start]
+    VAR Cards=CONCATENATEX(Shortlist,
+     VAR P=DimChannel[Provider]
+     VAR SafeP=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(P,"&","&amp;"),"<","&lt;"),">","&gt;")
+     VAR C=CALCULATE([UI - Watchlist Current Cost])
+     VAR Spark=CALCULATE([UI - Watchlist Spark SVG])
+     VAR MoM=CALCULATE([UI - Watchlist MoM HTML])
+     VAR ChannelName=CALCULATE(SELECTEDVALUE(DimChannel[Channel],"Multiple channels"))
+     VAR H=IF(NOT ISBLANK(M),CALCULATE([Reported Hires],KEEPFILTERS(DATESBETWEEN(DimDate[Date],M,EOMONTH(M,0)))))
+     RETURN "<section class='pwl-row'><div class='pwl-provider'><div class='pwl-name'>" & SafeP & "</div><div class='pwl-basis'>" & ChannelName & " · " & IF(ISBLANK(H),"no hires",FORMAT(H,"#,0","en-US") & " hires") & "</div></div><div class='pwl-spark'>" & Spark & "</div><div class='pwl-numbers'>" & MoM & "<div class='pwl-cost'>" & IF(ISBLANK(C),"—",FORMAT(C,"€#,0","en-US")) & "</div></div><div class='pwl-action-space'><svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'><circle cx='16' cy='16' r='12.5' fill='#FFFFFF' stroke='#D8CBDC' stroke-width='1.3'/><path d='M10 16H22M16 10V22' fill='none' stroke='#982598' stroke-width='1.8' stroke-linecap='round'/></svg></div></section>","",[__Spend],DESC,DimChannel[Provider],ASC)
+    VAR Period=IF(ISBLANK(M),"No supported month",FORMAT(M,"MMM yyyy","en-US"))
+    RETURN "<style>.pwl,.pwl *{box-sizing:border-box}.pwl{height:678px;padding:16px 18px;background:#FFFFFF;color:#222831;font-family:Segoe UI,Arial;display:flex;flex-direction:column;overflow:hidden}.pwl-head{height:56px;flex:none}.pwl-title{display:flex;gap:8px;align-items:center;font-size:21px;font-weight:600;line-height:27px}.pwl-sub{font-size:14px;line-height:20px;color:#59636D;margin-top:4px;white-space:nowrap}.pwl-list{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}.pwl-row{height:94px;flex:none;display:grid;grid-template-columns:minmax(0,1fr) 116px 106px 32px;gap:12px;align-items:center;padding:12px;background:#F7F3F8;border-radius:8px}.pwl-name{font-size:16px;font-weight:600;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pwl-basis{font-size:14px;line-height:20px;color:#59636D;margin-top:4px;white-space:nowrap}.pwl-spark svg{display:block}.pwl-cost{font-size:21px;line-height:28px;font-weight:500;text-align:right;color:#15173D;font-variant-numeric:tabular-nums}.pwl-footer{height:66px;flex:none;margin-top:14px;padding-top:9px;border-top:1px solid #E6DDE8;font-size:13px;line-height:18px;color:#59636D}.pwl-footer strong{font-weight:600;color:#15173D}.pwl-empty{font-size:16px;line-height:24px;padding:20px 4px;color:#59636D}</style><div class='pwl'><header class='pwl-head'><div class='pwl-title'><svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'><path d='M3 17L9 11L13 14L21 5M15 5H21V11' fill='none' stroke='#982598' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round'/></svg>Provider watchlist</div><div class='pwl-sub'>Cost / hire · five largest providers by selected spend</div></header><div class='pwl-list'>" & IF(COUNTROWS(Shortlist)>0,Cards,"<div class='pwl-empty'>No provider activity in the current selection.</div>") & "</div><footer class='pwl-footer'><strong>" & Period & "</strong> · latest selected month · + opens provider details<br/>Six-month history; each sparkline has its own scale.<br/>Color shows MoM cost movement; partial months or missing hires show N/A.</footer></div>"
+
+MEASURE 'Recruitment Measures'[UI - Watchlist Detail 1 HTML] =
+    VAR EligibleProviders=FILTER(ADDCOLUMNS(VALUES(DimChannel[Provider]),"__Spend",CALCULATE([Recruitment Spend])),[__Spend]>0)
+    VAR Shortlist=TOPN(5,EligibleProviders,[__Spend],DESC,DimChannel[Provider],ASC)
+    VAR HasRow=COUNTROWS(Shortlist)>=1
+    VAR FirstN=TOPN(1,Shortlist,[__Spend],DESC,DimChannel[Provider],ASC)
+    VAR Nth=TOPN(1,FirstN,[__Spend],ASC,DimChannel[Provider],DESC)
+    VAR P=IF(HasRow,MAXX(Nth,DimChannel[Provider]))
+    VAR M=[UI - Watchlist Month Start]
+    VAR SafeP=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(P,"&","&amp;"),"<","&lt;"),">","&gt;")
+    VAR C=IF(HasRow,CALCULATE([UI - Watchlist Current Cost],KEEPFILTERS(DimChannel[Provider]=P)))
+    VAR Prev=IF(HasRow,CALCULATE([UI - Watchlist Prior Cost],KEEPFILTERS(DimChannel[Provider]=P)))
+    VAR MoM=IF(HasRow,CALCULATE([UI - Watchlist MoM HTML],KEEPFILTERS(DimChannel[Provider]=P)))
+    VAR H=IF(HasRow && NOT ISBLANK(M),CALCULATE([Reported Hires],KEEPFILTERS(DimChannel[Provider]=P),KEEPFILTERS(DATESBETWEEN(DimDate[Date],M,EOMONTH(M,0)))))
+    VAR Spend=IF(HasRow && NOT ISBLANK(M),CALCULATE([Recruitment Spend],KEEPFILTERS(DimChannel[Provider]=P),KEEPFILTERS(DATESBETWEEN(DimDate[Date],M,EOMONTH(M,0)))))
+    VAR Period=IF(ISBLANK(M),"No supported month",FORMAT(M,"MMM yyyy","en-US"))
+    RETURN "<style>.pwd,.pwd *{box-sizing:border-box}.pwd{position:relative;height:330px;padding:20px;background:#FFFFFF;box-shadow:0 8px 32px rgba(21,23,61,.24);border-radius:10px;font-family:Segoe UI,Arial;color:#222831;overflow:hidden}.pwd-kicker{font-size:13px;line-height:20px;color:#982598;font-weight:600}.pwd-title{font-size:21px;line-height:29px;font-weight:600;margin-top:4px;padding-right:24px}.pwd-period{font-size:14px;line-height:21px;color:#59636D;margin-top:4px}.pwd-grid{display:flex;gap:14px;margin-top:19px}.pwd-grid>div{flex:1;min-width:0}.pwd-label{font-size:14px;line-height:20px;color:#59636D}.pwd-value{font-size:25px;line-height:34px;font-weight:500;color:#15173D}.pwd-divider{height:1px;background:#E6DDE8;margin:16px 0 12px}.pwd-note{font-size:14px;line-height:21px;color:#59636D}</style><div class='pwd'><div style='position:absolute;top:8px;right:8px;width:32px;height:32px'><svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'><circle cx='16' cy='16' r='13' fill='#F3E2EF'/><path d='M11 11L21 21M21 11L11 21' stroke='#15173D' stroke-width='1.8' stroke-linecap='round'/></svg></div><div class='pwd-kicker'>PROVIDER MONTHLY DETAIL</div><div class='pwd-title'>" & IF(HasRow,SafeP,"No provider at this rank") & "</div><div class='pwd-period'>" & Period & IF(ISBLANK(Prev)," · complete-month comparison unavailable"," vs " & FORMAT(EDATE(M,-1),"MMM yyyy","en-US")) & "</div><div class='pwd-grid'><div><div class='pwd-label'>Current cost / hire</div><div class='pwd-value'>" & IF(ISBLANK(C),"—",FORMAT(C,"€#,0","en-US")) & "</div></div><div><div class='pwd-label'>Prior-month cost / hire</div><div class='pwd-value'>" & IF(ISBLANK(Prev),"—",FORMAT(Prev,"€#,0","en-US")) & "</div></div><div><div class='pwd-label'>MoM cost movement</div><div style='margin-top:8px'>" & MoM & "</div></div></div><div class='pwd-divider'></div><div class='pwd-grid' style='margin-top:0'><div><div class='pwd-label'>Reported hires</div><div class='pwd-value'>" & IF(ISBLANK(H),"—",FORMAT(H,"#,0","en-US")) & "</div></div><div><div class='pwd-label'>Recruitment spend</div><div class='pwd-value'>" & IF(ISBLANK(Spend),"—",FORMAT(Spend,"€#,0","en-US")) & "</div></div></div><div class='pwd-note' style='margin-top:12px'>Current values retain selected dates within this month. Prior values require a complete comparable month.</div></div>"
+
+MEASURE 'Recruitment Measures'[UI - Watchlist Detail 2 HTML] =
+    VAR EligibleProviders=FILTER(ADDCOLUMNS(VALUES(DimChannel[Provider]),"__Spend",CALCULATE([Recruitment Spend])),[__Spend]>0)
+    VAR Shortlist=TOPN(5,EligibleProviders,[__Spend],DESC,DimChannel[Provider],ASC)
+    VAR HasRow=COUNTROWS(Shortlist)>=2
+    VAR FirstN=TOPN(2,Shortlist,[__Spend],DESC,DimChannel[Provider],ASC)
+    VAR Nth=TOPN(1,FirstN,[__Spend],ASC,DimChannel[Provider],DESC)
+    VAR P=IF(HasRow,MAXX(Nth,DimChannel[Provider]))
+    VAR M=[UI - Watchlist Month Start]
+    VAR SafeP=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(P,"&","&amp;"),"<","&lt;"),">","&gt;")
+    VAR C=IF(HasRow,CALCULATE([UI - Watchlist Current Cost],KEEPFILTERS(DimChannel[Provider]=P)))
+    VAR Prev=IF(HasRow,CALCULATE([UI - Watchlist Prior Cost],KEEPFILTERS(DimChannel[Provider]=P)))
+    VAR MoM=IF(HasRow,CALCULATE([UI - Watchlist MoM HTML],KEEPFILTERS(DimChannel[Provider]=P)))
+    VAR H=IF(HasRow && NOT ISBLANK(M),CALCULATE([Reported Hires],KEEPFILTERS(DimChannel[Provider]=P),KEEPFILTERS(DATESBETWEEN(DimDate[Date],M,EOMONTH(M,0)))))
+    VAR Spend=IF(HasRow && NOT ISBLANK(M),CALCULATE([Recruitment Spend],KEEPFILTERS(DimChannel[Provider]=P),KEEPFILTERS(DATESBETWEEN(DimDate[Date],M,EOMONTH(M,0)))))
+    VAR Period=IF(ISBLANK(M),"No supported month",FORMAT(M,"MMM yyyy","en-US"))
+    RETURN "<style>.pwd,.pwd *{box-sizing:border-box}.pwd{position:relative;height:330px;padding:20px;background:#FFFFFF;box-shadow:0 8px 32px rgba(21,23,61,.24);border-radius:10px;font-family:Segoe UI,Arial;color:#222831;overflow:hidden}.pwd-kicker{font-size:13px;line-height:20px;color:#982598;font-weight:600}.pwd-title{font-size:21px;line-height:29px;font-weight:600;margin-top:4px;padding-right:24px}.pwd-period{font-size:14px;line-height:21px;color:#59636D;margin-top:4px}.pwd-grid{display:flex;gap:14px;margin-top:19px}.pwd-grid>div{flex:1;min-width:0}.pwd-label{font-size:14px;line-height:20px;color:#59636D}.pwd-value{font-size:25px;line-height:34px;font-weight:500;color:#15173D}.pwd-divider{height:1px;background:#E6DDE8;margin:16px 0 12px}.pwd-note{font-size:14px;line-height:21px;color:#59636D}</style><div class='pwd'><div style='position:absolute;top:8px;right:8px;width:32px;height:32px'><svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'><circle cx='16' cy='16' r='13' fill='#F3E2EF'/><path d='M11 11L21 21M21 11L11 21' stroke='#15173D' stroke-width='1.8' stroke-linecap='round'/></svg></div><div class='pwd-kicker'>PROVIDER MONTHLY DETAIL</div><div class='pwd-title'>" & IF(HasRow,SafeP,"No provider at this rank") & "</div><div class='pwd-period'>" & Period & IF(ISBLANK(Prev)," · complete-month comparison unavailable"," vs " & FORMAT(EDATE(M,-1),"MMM yyyy","en-US")) & "</div><div class='pwd-grid'><div><div class='pwd-label'>Current cost / hire</div><div class='pwd-value'>" & IF(ISBLANK(C),"—",FORMAT(C,"€#,0","en-US")) & "</div></div><div><div class='pwd-label'>Prior-month cost / hire</div><div class='pwd-value'>" & IF(ISBLANK(Prev),"—",FORMAT(Prev,"€#,0","en-US")) & "</div></div><div><div class='pwd-label'>MoM cost movement</div><div style='margin-top:8px'>" & MoM & "</div></div></div><div class='pwd-divider'></div><div class='pwd-grid' style='margin-top:0'><div><div class='pwd-label'>Reported hires</div><div class='pwd-value'>" & IF(ISBLANK(H),"—",FORMAT(H,"#,0","en-US")) & "</div></div><div><div class='pwd-label'>Recruitment spend</div><div class='pwd-value'>" & IF(ISBLANK(Spend),"—",FORMAT(Spend,"€#,0","en-US")) & "</div></div></div><div class='pwd-note' style='margin-top:12px'>Current values retain selected dates within this month. Prior values require a complete comparable month.</div></div>"
+
+MEASURE 'Recruitment Measures'[UI - Watchlist Detail 3 HTML] =
+    VAR EligibleProviders=FILTER(ADDCOLUMNS(VALUES(DimChannel[Provider]),"__Spend",CALCULATE([Recruitment Spend])),[__Spend]>0)
+    VAR Shortlist=TOPN(5,EligibleProviders,[__Spend],DESC,DimChannel[Provider],ASC)
+    VAR HasRow=COUNTROWS(Shortlist)>=3
+    VAR FirstN=TOPN(3,Shortlist,[__Spend],DESC,DimChannel[Provider],ASC)
+    VAR Nth=TOPN(1,FirstN,[__Spend],ASC,DimChannel[Provider],DESC)
+    VAR P=IF(HasRow,MAXX(Nth,DimChannel[Provider]))
+    VAR M=[UI - Watchlist Month Start]
+    VAR SafeP=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(P,"&","&amp;"),"<","&lt;"),">","&gt;")
+    VAR C=IF(HasRow,CALCULATE([UI - Watchlist Current Cost],KEEPFILTERS(DimChannel[Provider]=P)))
+    VAR Prev=IF(HasRow,CALCULATE([UI - Watchlist Prior Cost],KEEPFILTERS(DimChannel[Provider]=P)))
+    VAR MoM=IF(HasRow,CALCULATE([UI - Watchlist MoM HTML],KEEPFILTERS(DimChannel[Provider]=P)))
+    VAR H=IF(HasRow && NOT ISBLANK(M),CALCULATE([Reported Hires],KEEPFILTERS(DimChannel[Provider]=P),KEEPFILTERS(DATESBETWEEN(DimDate[Date],M,EOMONTH(M,0)))))
+    VAR Spend=IF(HasRow && NOT ISBLANK(M),CALCULATE([Recruitment Spend],KEEPFILTERS(DimChannel[Provider]=P),KEEPFILTERS(DATESBETWEEN(DimDate[Date],M,EOMONTH(M,0)))))
+    VAR Period=IF(ISBLANK(M),"No supported month",FORMAT(M,"MMM yyyy","en-US"))
+    RETURN "<style>.pwd,.pwd *{box-sizing:border-box}.pwd{position:relative;height:330px;padding:20px;background:#FFFFFF;box-shadow:0 8px 32px rgba(21,23,61,.24);border-radius:10px;font-family:Segoe UI,Arial;color:#222831;overflow:hidden}.pwd-kicker{font-size:13px;line-height:20px;color:#982598;font-weight:600}.pwd-title{font-size:21px;line-height:29px;font-weight:600;margin-top:4px;padding-right:24px}.pwd-period{font-size:14px;line-height:21px;color:#59636D;margin-top:4px}.pwd-grid{display:flex;gap:14px;margin-top:19px}.pwd-grid>div{flex:1;min-width:0}.pwd-label{font-size:14px;line-height:20px;color:#59636D}.pwd-value{font-size:25px;line-height:34px;font-weight:500;color:#15173D}.pwd-divider{height:1px;background:#E6DDE8;margin:16px 0 12px}.pwd-note{font-size:14px;line-height:21px;color:#59636D}</style><div class='pwd'><div style='position:absolute;top:8px;right:8px;width:32px;height:32px'><svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'><circle cx='16' cy='16' r='13' fill='#F3E2EF'/><path d='M11 11L21 21M21 11L11 21' stroke='#15173D' stroke-width='1.8' stroke-linecap='round'/></svg></div><div class='pwd-kicker'>PROVIDER MONTHLY DETAIL</div><div class='pwd-title'>" & IF(HasRow,SafeP,"No provider at this rank") & "</div><div class='pwd-period'>" & Period & IF(ISBLANK(Prev)," · complete-month comparison unavailable"," vs " & FORMAT(EDATE(M,-1),"MMM yyyy","en-US")) & "</div><div class='pwd-grid'><div><div class='pwd-label'>Current cost / hire</div><div class='pwd-value'>" & IF(ISBLANK(C),"—",FORMAT(C,"€#,0","en-US")) & "</div></div><div><div class='pwd-label'>Prior-month cost / hire</div><div class='pwd-value'>" & IF(ISBLANK(Prev),"—",FORMAT(Prev,"€#,0","en-US")) & "</div></div><div><div class='pwd-label'>MoM cost movement</div><div style='margin-top:8px'>" & MoM & "</div></div></div><div class='pwd-divider'></div><div class='pwd-grid' style='margin-top:0'><div><div class='pwd-label'>Reported hires</div><div class='pwd-value'>" & IF(ISBLANK(H),"—",FORMAT(H,"#,0","en-US")) & "</div></div><div><div class='pwd-label'>Recruitment spend</div><div class='pwd-value'>" & IF(ISBLANK(Spend),"—",FORMAT(Spend,"€#,0","en-US")) & "</div></div></div><div class='pwd-note' style='margin-top:12px'>Current values retain selected dates within this month. Prior values require a complete comparable month.</div></div>"
+
+MEASURE 'Recruitment Measures'[UI - Watchlist Detail 4 HTML] =
+    VAR EligibleProviders=FILTER(ADDCOLUMNS(VALUES(DimChannel[Provider]),"__Spend",CALCULATE([Recruitment Spend])),[__Spend]>0)
+    VAR Shortlist=TOPN(5,EligibleProviders,[__Spend],DESC,DimChannel[Provider],ASC)
+    VAR HasRow=COUNTROWS(Shortlist)>=4
+    VAR FirstN=TOPN(4,Shortlist,[__Spend],DESC,DimChannel[Provider],ASC)
+    VAR Nth=TOPN(1,FirstN,[__Spend],ASC,DimChannel[Provider],DESC)
+    VAR P=IF(HasRow,MAXX(Nth,DimChannel[Provider]))
+    VAR M=[UI - Watchlist Month Start]
+    VAR SafeP=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(P,"&","&amp;"),"<","&lt;"),">","&gt;")
+    VAR C=IF(HasRow,CALCULATE([UI - Watchlist Current Cost],KEEPFILTERS(DimChannel[Provider]=P)))
+    VAR Prev=IF(HasRow,CALCULATE([UI - Watchlist Prior Cost],KEEPFILTERS(DimChannel[Provider]=P)))
+    VAR MoM=IF(HasRow,CALCULATE([UI - Watchlist MoM HTML],KEEPFILTERS(DimChannel[Provider]=P)))
+    VAR H=IF(HasRow && NOT ISBLANK(M),CALCULATE([Reported Hires],KEEPFILTERS(DimChannel[Provider]=P),KEEPFILTERS(DATESBETWEEN(DimDate[Date],M,EOMONTH(M,0)))))
+    VAR Spend=IF(HasRow && NOT ISBLANK(M),CALCULATE([Recruitment Spend],KEEPFILTERS(DimChannel[Provider]=P),KEEPFILTERS(DATESBETWEEN(DimDate[Date],M,EOMONTH(M,0)))))
+    VAR Period=IF(ISBLANK(M),"No supported month",FORMAT(M,"MMM yyyy","en-US"))
+    RETURN "<style>.pwd,.pwd *{box-sizing:border-box}.pwd{position:relative;height:330px;padding:20px;background:#FFFFFF;box-shadow:0 8px 32px rgba(21,23,61,.24);border-radius:10px;font-family:Segoe UI,Arial;color:#222831;overflow:hidden}.pwd-kicker{font-size:13px;line-height:20px;color:#982598;font-weight:600}.pwd-title{font-size:21px;line-height:29px;font-weight:600;margin-top:4px;padding-right:24px}.pwd-period{font-size:14px;line-height:21px;color:#59636D;margin-top:4px}.pwd-grid{display:flex;gap:14px;margin-top:19px}.pwd-grid>div{flex:1;min-width:0}.pwd-label{font-size:14px;line-height:20px;color:#59636D}.pwd-value{font-size:25px;line-height:34px;font-weight:500;color:#15173D}.pwd-divider{height:1px;background:#E6DDE8;margin:16px 0 12px}.pwd-note{font-size:14px;line-height:21px;color:#59636D}</style><div class='pwd'><div style='position:absolute;top:8px;right:8px;width:32px;height:32px'><svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'><circle cx='16' cy='16' r='13' fill='#F3E2EF'/><path d='M11 11L21 21M21 11L11 21' stroke='#15173D' stroke-width='1.8' stroke-linecap='round'/></svg></div><div class='pwd-kicker'>PROVIDER MONTHLY DETAIL</div><div class='pwd-title'>" & IF(HasRow,SafeP,"No provider at this rank") & "</div><div class='pwd-period'>" & Period & IF(ISBLANK(Prev)," · complete-month comparison unavailable"," vs " & FORMAT(EDATE(M,-1),"MMM yyyy","en-US")) & "</div><div class='pwd-grid'><div><div class='pwd-label'>Current cost / hire</div><div class='pwd-value'>" & IF(ISBLANK(C),"—",FORMAT(C,"€#,0","en-US")) & "</div></div><div><div class='pwd-label'>Prior-month cost / hire</div><div class='pwd-value'>" & IF(ISBLANK(Prev),"—",FORMAT(Prev,"€#,0","en-US")) & "</div></div><div><div class='pwd-label'>MoM cost movement</div><div style='margin-top:8px'>" & MoM & "</div></div></div><div class='pwd-divider'></div><div class='pwd-grid' style='margin-top:0'><div><div class='pwd-label'>Reported hires</div><div class='pwd-value'>" & IF(ISBLANK(H),"—",FORMAT(H,"#,0","en-US")) & "</div></div><div><div class='pwd-label'>Recruitment spend</div><div class='pwd-value'>" & IF(ISBLANK(Spend),"—",FORMAT(Spend,"€#,0","en-US")) & "</div></div></div><div class='pwd-note' style='margin-top:12px'>Current values retain selected dates within this month. Prior values require a complete comparable month.</div></div>"
+
+MEASURE 'Recruitment Measures'[UI - Watchlist Detail 5 HTML] =
+    VAR EligibleProviders=FILTER(ADDCOLUMNS(VALUES(DimChannel[Provider]),"__Spend",CALCULATE([Recruitment Spend])),[__Spend]>0)
+    VAR Shortlist=TOPN(5,EligibleProviders,[__Spend],DESC,DimChannel[Provider],ASC)
+    VAR HasRow=COUNTROWS(Shortlist)>=5
+    VAR FirstN=TOPN(5,Shortlist,[__Spend],DESC,DimChannel[Provider],ASC)
+    VAR Nth=TOPN(1,FirstN,[__Spend],ASC,DimChannel[Provider],DESC)
+    VAR P=IF(HasRow,MAXX(Nth,DimChannel[Provider]))
+    VAR M=[UI - Watchlist Month Start]
+    VAR SafeP=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(P,"&","&amp;"),"<","&lt;"),">","&gt;")
+    VAR C=IF(HasRow,CALCULATE([UI - Watchlist Current Cost],KEEPFILTERS(DimChannel[Provider]=P)))
+    VAR Prev=IF(HasRow,CALCULATE([UI - Watchlist Prior Cost],KEEPFILTERS(DimChannel[Provider]=P)))
+    VAR MoM=IF(HasRow,CALCULATE([UI - Watchlist MoM HTML],KEEPFILTERS(DimChannel[Provider]=P)))
+    VAR H=IF(HasRow && NOT ISBLANK(M),CALCULATE([Reported Hires],KEEPFILTERS(DimChannel[Provider]=P),KEEPFILTERS(DATESBETWEEN(DimDate[Date],M,EOMONTH(M,0)))))
+    VAR Spend=IF(HasRow && NOT ISBLANK(M),CALCULATE([Recruitment Spend],KEEPFILTERS(DimChannel[Provider]=P),KEEPFILTERS(DATESBETWEEN(DimDate[Date],M,EOMONTH(M,0)))))
+    VAR Period=IF(ISBLANK(M),"No supported month",FORMAT(M,"MMM yyyy","en-US"))
+    RETURN "<style>.pwd,.pwd *{box-sizing:border-box}.pwd{position:relative;height:330px;padding:20px;background:#FFFFFF;box-shadow:0 8px 32px rgba(21,23,61,.24);border-radius:10px;font-family:Segoe UI,Arial;color:#222831;overflow:hidden}.pwd-kicker{font-size:13px;line-height:20px;color:#982598;font-weight:600}.pwd-title{font-size:21px;line-height:29px;font-weight:600;margin-top:4px;padding-right:24px}.pwd-period{font-size:14px;line-height:21px;color:#59636D;margin-top:4px}.pwd-grid{display:flex;gap:14px;margin-top:19px}.pwd-grid>div{flex:1;min-width:0}.pwd-label{font-size:14px;line-height:20px;color:#59636D}.pwd-value{font-size:25px;line-height:34px;font-weight:500;color:#15173D}.pwd-divider{height:1px;background:#E6DDE8;margin:16px 0 12px}.pwd-note{font-size:14px;line-height:21px;color:#59636D}</style><div class='pwd'><div style='position:absolute;top:8px;right:8px;width:32px;height:32px'><svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'><circle cx='16' cy='16' r='13' fill='#F3E2EF'/><path d='M11 11L21 21M21 11L11 21' stroke='#15173D' stroke-width='1.8' stroke-linecap='round'/></svg></div><div class='pwd-kicker'>PROVIDER MONTHLY DETAIL</div><div class='pwd-title'>" & IF(HasRow,SafeP,"No provider at this rank") & "</div><div class='pwd-period'>" & Period & IF(ISBLANK(Prev)," · complete-month comparison unavailable"," vs " & FORMAT(EDATE(M,-1),"MMM yyyy","en-US")) & "</div><div class='pwd-grid'><div><div class='pwd-label'>Current cost / hire</div><div class='pwd-value'>" & IF(ISBLANK(C),"—",FORMAT(C,"€#,0","en-US")) & "</div></div><div><div class='pwd-label'>Prior-month cost / hire</div><div class='pwd-value'>" & IF(ISBLANK(Prev),"—",FORMAT(Prev,"€#,0","en-US")) & "</div></div><div><div class='pwd-label'>MoM cost movement</div><div style='margin-top:8px'>" & MoM & "</div></div></div><div class='pwd-divider'></div><div class='pwd-grid' style='margin-top:0'><div><div class='pwd-label'>Reported hires</div><div class='pwd-value'>" & IF(ISBLANK(H),"—",FORMAT(H,"#,0","en-US")) & "</div></div><div><div class='pwd-label'>Recruitment spend</div><div class='pwd-value'>" & IF(ISBLANK(Spend),"—",FORMAT(Spend,"€#,0","en-US")) & "</div></div></div><div class='pwd-note' style='margin-top:12px'>Current values retain selected dates within this month. Prior values require a complete comparable month.</div></div>"
+
+// ===================== Dashboard / Provider scorecard =====================
+MEASURE 'Recruitment Measures'[UI - Provider Performance Scale SVG] =
+    VAR Score = [Average Performance Score]
+    VAR InRange = NOT ISBLANK(Score) && Score >= 1 && Score <= 5
+    VAR MarkerX = FORMAT(10 + 144 * DIVIDE(Score - 1, 4) - 1.5, "0.00", "en-US")
+    VAR TrackSvg = CONCATENATEX(GENERATESERIES(0,63,1),
+     VAR T = DIVIDE([Value],63)
+     VAR U = IF(T<=0.5,T*2,(T-0.5)*2)
+     VAR R = ROUND(IF(T<=0.5,231+(201-231)*U,201+(152-201)*U),0)
+     VAR G = ROUND(IF(T<=0.5,220+(117-220)*U,117+(37-117)*U),0)
+     VAR B = ROUND(IF(T<=0.5,235+(197-235)*U,197+(152-197)*U),0)
+     RETURN "<rect x='" & FORMAT(10+2.25*[Value],"0.00","en-US") & "' y='5' width='2.80' height='7' shape-rendering='crispEdges' fill='rgb(" & FORMAT(R,"0","en-US") & "," & FORMAT(G,"0","en-US") & "," & FORMAT(B,"0","en-US") & ")'/>","",[Value],ASC)
+    VAR Svg = "<svg xmlns='http://www.w3.org/2000/svg' data-score='" & FORMAT(Score, "0.0000", "en-US") & "' width='164' height='26' viewBox='0 0 164 26'><title>Observed performance " & FORMAT(Score,"0.00","en-US") & " out of 5; 1 to 5 reading scale, no target bands</title>" & TrackSvg & "<rect x='" & MarkerX & "' y='1' width='3' height='15' rx='1' fill='#222831' stroke='#FFFFFF' stroke-width='1'/><g font-family='Segoe UI,Arial,sans-serif' font-size='12' fill='#45434D' text-anchor='middle'><text x='10' y='25'>1</text><text x='46' y='25'>2</text><text x='82' y='25'>3</text><text x='118' y='25'>4</text><text x='154' y='25'>5</text></g></svg>"
+    RETURN IF(InRange, "data:image/svg+xml;utf8," & SUBSTITUTE(Svg,"#","%23"), BLANK())
+
+// ===================== Dashboard / Review refinements =====================
+MEASURE 'Recruitment Measures'[UI - MoM Qualification HTML] =
+    VAR SelectedStartDate=MIN(DimDate[Date])
+    VAR SelectedEndDate=MAX(DimDate[Date])
+    VAR MonthStart=DATE(YEAR(SelectedEndDate),MONTH(SelectedEndDate),1)
+    VAR MonthEnd=EOMONTH(SelectedEndDate,0)
+    VAR FullMonth=ISCROSSFILTERED(DimDate[Date]) && HASONEVALUE(DimDate[YearMonth]) && SelectedStartDate=MonthStart && SelectedEndDate=MonthEnd && COUNTROWS(VALUES(DimDate[Date]))=DAY(MonthEnd)
+    VAR PriorStart=EOMONTH(MonthStart,-2)+1
+    VAR PriorEnd=EOMONTH(MonthStart,-1)
+    VAR CalendarStart=CALCULATE(MIN(DimDate[Date]),REMOVEFILTERS(DimDate))
+    VAR DataEnd=CALCULATE(MAX(FactRecruitment[CloseDate]),REMOVEFILTERS())
+    VAR CurrentRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR CurrentValue=CALCULATE([Qualification Rate],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorValue=CALCULATE([Qualification Rate],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR Valid=FullMonth && PriorStart>=CalendarStart && MonthEnd<=DataEnd && CurrentRows>0 && PriorRows>0 && NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue)
+    VAR RawChange=CurrentValue-PriorValue
+    VAR Movement=IF(ABS(RawChange)<0.0000000001,0,SIGN(RawChange))
+    VAR DisplayChange=RawChange*100
+    VAR ChangeText=IF(Movement<>0 && ABS(DisplayChange)<0.05,"<0.1 pp",IF(Movement>0,"+","") & FORMAT(DisplayChange,"0.0","en-US") & " pp")
+    VAR Favourability=Movement*1
+    VAR Ink=SWITCH(TRUE(),Favourability>0,"#2B8069",Favourability<0,"#B6465E","#59636D")
+    VAR Arrow=SWITCH(Movement,1,"M3 15 H8 Q11 15 13 12 L21 4 M15 4 H21 V10",-1,"M3 3 H8 Q11 3 13 6 L21 14 M15 14 H21 V8","M3 9 H21 M16 4 L21 9 L16 14")
+    VAR Periods=FORMAT(MonthStart,"MMM yyyy","en-US") & " vs " & FORMAT(PriorStart,"MMM yyyy","en-US")
+    RETURN IF(Valid,"<div class='rec-mom' title='" & Periods & "' style='display:flex;align-items:center;gap:5px;font-family:Segoe UI,Arial;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;color:" & Ink & "!important'><svg xmlns='http://www.w3.org/2000/svg' width='18' height='15' viewBox='0 0 24 18' aria-hidden='true' style='flex:none;display:block'><path d='" & Arrow & "' fill='none' stroke='" & Ink & "' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg><span style='color:" & Ink & "!important'>" & ChangeText & " MoM</span></div>",BLANK())
+
+MEASURE 'Recruitment Measures'[UI - Map City Group] =
+    VAR SliceCaption=SELECTEDVALUE(FactRecruitment[UI Map City Source Caption]) VAR SelectedCity=SELECTEDVALUE(DimLocation[City]) VAR SelectedSource=SELECTEDVALUE(DimChannel[ChannelGroup]) RETURN IF(ISBLANK([Reported Hires]),BLANK(),COALESCE(SliceCaption,IF(NOT ISBLANK(SelectedCity),SelectedCity & IF(NOT ISBLANK(SelectedSource)," / " & SelectedSource,""))))
+
+MEASURE 'Recruitment Measures'[UI - Map City Group Hire Share] =
+    DIVIDE([Reported Hires],CALCULATE([Reported Hires],REMOVEFILTERS(FactRecruitment[UI Map City Source Caption]),ALLSELECTED(DimChannel)))
+    // format: 0.0%
+
+MEASURE 'Recruitment Measures'[UI - Retained Cost Reference Caption] =
+    VAR Cost=[Light - Benchmark - All Sources Retained Hire Cost] RETURN IF(ISBLANK(Cost),"Who costs more? All-source reference unavailable.","Who costs more? All-source reference: " & FORMAT(Cost,"€#,0") & " / retained hire.")
+
+MEASURE 'Recruitment Measures'[UI - Drill Source Level] =
+    IF(ISFILTERED(DimChannel[ChannelGroup]) || ISFILTERED(DimChannel[Channel]),"source","source group")
+
+MEASURE 'Recruitment Measures'[UI - Drill - Quality Title] =
+    "Quality and retention by " & [UI - Drill Source Level]
+
+MEASURE 'Recruitment Measures'[UI - Drill - Hires Title] =
+    "Hires by " & [UI - Drill Source Level]
+
+MEASURE 'Recruitment Measures'[UI - Drill - Qualified Cost Title] =
+    "Cost per qualified applicant by " & [UI - Drill Source Level]
+
+MEASURE 'Recruitment Measures'[UI - Drill - Hire Conversion Title] =
+    "Hire conversion by " & [UI - Drill Source Level]
+
+MEASURE 'Recruitment Measures'[UI - Drill - Offer Yield Title] =
+    "Interview-to-offer yield by " & [UI - Drill Source Level]
+
+MEASURE 'Recruitment Measures'[UI - Drill - Qualified Title] =
+    "Qualified applicants by " & [UI - Drill Source Level]
+
+MEASURE 'Recruitment Measures'[UI - Drill - Interviewed Title] =
+    "Interviewed candidates by " & [UI - Drill Source Level]
+
+MEASURE 'Recruitment Measures'[UI - Drill - Accepted Title] =
+    "Accepted offers by " & [UI - Drill Source Level]
+
+MEASURE 'Recruitment Measures'[UI - Drill - Hire Yield Title] =
+    "Accepted-offer hiring yield by " & [UI - Drill Source Level]
+
+MEASURE 'Recruitment Measures'[UI - Drill - Early Leavers Title] =
+    "90-day leaver rate by " & [UI - Drill Source Level]
+
+MEASURE 'Recruitment Measures'[UI - Drill - Retained Cost Title] =
+    "Cost per retained hire by " & [UI - Drill Source Level]
+
+MEASURE 'Recruitment Measures'[UI - Drill - Allocation Title] =
+    "Hire and spend share by " & [UI - Drill Source Level]
+
+// ===================== Dashboard / Timeline =====================
+MEASURE 'Recruitment Measures'[Timeline - Selected Metric Title] =
+    VAR Choice = SELECTEDVALUE('Timeline Metric'[Timeline Metric Order],0)
+    RETURN SWITCH(Choice,0,"Reported hires by month",1,"Recruitment spend by month (€)",2,"Applicants by month",3,"Qualified applicants by month",4,"Interviewed candidates by month",5,"Offers by month",6,"180-day retained hires by close month","Recruitment trend by month")
+
+MEASURE 'Recruitment Measures'[Cohort Timeline - Title] =
+    IF(SELECTEDVALUE('Cohort View'[Cohort View Order],1)=0,"Eligible hires by month","Retained hires by month")
+
+MEASURE 'Recruitment Measures'[Cohort Timeline - Subtitle] =
+    IF(SELECTEDVALUE('Cohort View'[Cohort View Order],1)=0,"180-day eligible hires by campaign close month","180-day retained hires by campaign close month")
+
+// ===================== Presentation\Map insights =====================
+MEASURE 'Recruitment Measures'[UI - Map Insight Footprint HTML] =
+    VAR Cities = FILTER(ADDCOLUMNS(VALUES(DimLocation[City]), "@Hires", [Reported Hires]), [@Hires] > 0)
+    VAR Ranked = TOPN(1, Cities, [@Hires], DESC, DimLocation[City], ASC)
+    VAR CityName = CONCATENATEX(Ranked, DimLocation[City], ", ")
+    VAR SafeCity = SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(CityName,"&","&amp;"),"<","&lt;"),">","&gt;")
+    VAR CityHires = SUMX(Ranked, [@Hires])
+    VAR Share = DIVIDE(CityHires,[Reported Hires])
+    RETURN IF(ISBLANK(Share),"<div style='box-sizing:border-box;width:100%;height:190px;padding:18px 38px 16px 18px;background:#15173D;border-radius:14px;color:#FFFFFF;font-family:Segoe UI,Arial;overflow:hidden'><div style='font-size:13px;letter-spacing:.8px;color:#E491C9;font-weight:600'>HIRING FOOTPRINT</div><div style='font-size:28px;font-weight:500;margin:8px 0 5px'>—</div><div style='font-size:14px;line-height:20px;color:#F1E9E9'>No reported hires in this selection.</div></div>","<div style='box-sizing:border-box;width:100%;height:190px;padding:18px 38px 16px 18px;background:#15173D;border-radius:14px;color:#FFFFFF;font-family:Segoe UI,Arial;overflow:hidden'><div style='font-size:13px;letter-spacing:.8px;color:#E491C9;font-weight:600'>HIRING FOOTPRINT</div><div style='font-size:28px;font-weight:500;margin:8px 0 5px'>" & FORMAT(Share,"0.0%") & "</div><div style='font-size:14px;line-height:20px;color:#F1E9E9'>" & SafeCity & " contributes " & FORMAT(CityHires,"#,0") & " of " & FORMAT([Reported Hires],"#,0") & " selected reported hires. Largest city contribution; not unique candidates.</div></div>")
+
+MEASURE 'Recruitment Measures'[UI - Map Insight Efficiency HTML] =
+    VAR Cities = FILTER(ADDCOLUMNS(VALUES(DimLocation[City]), "@Hires",[Reported Hires], "@CPH",[Cost per Hire]), [@Hires] > 0 && NOT ISBLANK([@CPH]))
+    VAR Ranked = TOPN(1,Cities,[@CPH],ASC,DimLocation[City],ASC)
+    VAR CityName = CONCATENATEX(Ranked,DimLocation[City],", ")
+    VAR SafeCity = SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(CityName,"&","&amp;"),"<","&lt;"),">","&gt;")
+    VAR CPH = MAXX(Ranked,[@CPH])
+    VAR Hires = SUMX(Ranked,[@Hires])
+    RETURN IF(ISBLANK(CPH),"<div style='box-sizing:border-box;width:100%;height:190px;padding:18px 38px 16px 18px;background:#15173D;border-radius:14px;color:#FFFFFF;font-family:Segoe UI,Arial;overflow:hidden'><div style='font-size:13px;letter-spacing:.8px;color:#E491C9;font-weight:600'>CITY COST EFFICIENCY</div><div style='font-size:28px;font-weight:500;margin:8px 0 5px'>—</div><div style='font-size:14px;line-height:20px;color:#F1E9E9'>No supported cost-per-hire result in this selection.</div></div>","<div style='box-sizing:border-box;width:100%;height:190px;padding:18px 38px 16px 18px;background:#15173D;border-radius:14px;color:#FFFFFF;font-family:Segoe UI,Arial;overflow:hidden'><div style='font-size:13px;letter-spacing:.8px;color:#E491C9;font-weight:600'>CITY COST EFFICIENCY</div><div style='font-size:28px;font-weight:500;margin:8px 0 5px'>" & FORMAT(CPH,"€#,0") & "</div><div style='font-size:14px;line-height:20px;color:#F1E9E9'>" & SafeCity & ": lowest observed city cost per hire, across " & FORMAT(Hires,"#,0") & " reported hires. Raw result; role/provider mix is not adjusted.</div></div>")
+
+MEASURE 'Recruitment Measures'[UI - Map Insight Retention HTML] =
+    VAR Eligible = [180-Day Eligible Hires]
+    VAR Retained = [180-Day Retained Hires]
+    VAR Rate = DIVIDE(Retained,Eligible)
+    RETURN IF(Eligible > 0,"<div style='box-sizing:border-box;width:100%;height:190px;padding:18px 38px 16px 18px;background:#15173D;border-radius:14px;color:#FFFFFF;font-family:Segoe UI,Arial;overflow:hidden'><div style='font-size:13px;letter-spacing:.8px;color:#E491C9;font-weight:600'>MATURE-COHORT RETENTION</div><div style='font-size:28px;font-weight:500;margin:8px 0 5px'>" & FORMAT(Rate,"0.0%") & "</div><div style='font-size:14px;line-height:20px;color:#F1E9E9'>" & FORMAT(Retained,"#,0") & " of " & FORMAT(Eligible,"#,0") & " eligible hires retained at day 180; " & FORMAT(Eligible-Retained,"#,0") & " not retained. Only the mature cohort is assessed.</div></div>","<div style='box-sizing:border-box;width:100%;height:190px;padding:18px 38px 16px 18px;background:#15173D;border-radius:14px;color:#FFFFFF;font-family:Segoe UI,Arial;overflow:hidden'><div style='font-size:13px;letter-spacing:.8px;color:#E491C9;font-weight:600'>MATURE-COHORT RETENTION</div><div style='font-size:28px;font-weight:500;margin:8px 0 5px'>—</div><div style='font-size:14px;line-height:20px;color:#F1E9E9'>No eligible 180-day cohort in this selection.</div></div>")
+
+MEASURE 'Recruitment Measures'[UI - City Panel Signals HTML] =
+    VAR CampaignCount = [Campaigns]
+    VAR Hires = [Reported Hires]
+    VAR CityStats = FILTER(ADDCOLUMNS(VALUES(DimLocation[City]),"__Campaigns",CALCULATE([Campaigns])),[__Campaigns]>0)
+    VAR MaxCampaigns = MAXX(CityStats,[__Campaigns])
+    VAR Leaders = FILTER(CityStats,[__Campaigns]=MaxCampaigns)
+    VAR LeaderCount = COUNTROWS(Leaders)
+    VAR CityCount = COUNTROWS(CityStats)
+    VAR CityName = CONCATENATEX(Leaders,DimLocation[City],", ",DimLocation[City],ASC)
+    VAR SafeCity = SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(CityName,"&","&amp;"),"<","&lt;"),">","&gt;")
+    VAR Heading = SWITCH(TRUE(),NOT(CampaignCount>0),"No campaign activity in this selection",CityCount=1,SafeCity & " · " & FORMAT(CampaignCount,"#,0") & " campaigns in scope",LeaderCount=1,SafeCity & " leads campaign activity · " & FORMAT(MaxCampaigns,"#,0") & " campaigns",FORMAT(LeaderCount,"0") & " cities share the campaign lead · " & FORMAT(MaxCampaigns,"#,0") & " each")
+    VAR YieldValue = DIVIDE(Hires,CampaignCount)
+    VAR Coverage = [180-Day Cohort Coverage]
+    RETURN "<style>.civ,.civ *{box-sizing:border-box}.civ{height:112px;padding:12px 18px;background:#15173D;font-family:Segoe UI,Arial;color:#FFF;overflow:hidden}.civ-head{font-size:17px;font-weight:600;line-height:23px;white-space:nowrap}.civ-stats{display:flex;gap:14px;margin-top:10px}.civ-stat{flex:1;min-width:0}.civ-stat+.civ-stat{border-left:1px solid #454461;padding-left:14px}.civ-value{font-size:24px;font-weight:500;line-height:28px;color:#E491C9;white-space:nowrap}.civ-label{font-size:14px;line-height:19px;color:#F1E9E9;white-space:nowrap}</style><div class='civ'><div class='civ-head'>" & Heading & "</div><div class='civ-stats'><div class='civ-stat'><div class='civ-value'>" & IF(ISBLANK(YieldValue),"—",FORMAT(YieldValue,"0.0","en-US")) & "</div><div class='civ-label'>Hires / campaign</div></div><div class='civ-stat'><div class='civ-value'>" & IF(ISBLANK(Coverage),"—",FORMAT(Coverage,"0.0%","en-US")) & "</div><div class='civ-label'>180d eligible coverage</div></div><div class='civ-stat'><div class='civ-value'>" & FORMAT(COALESCE(CityCount,0),"0","en-US") & "</div><div class='civ-label'>Cities with activity</div></div></div></div>"
+
+// ===================== Theme / Light presentation =====================
+MEASURE 'Recruitment Measures'[Light - KPI - Hiring Output HTML] =
+    VAR DataEnd=CALCULATE(MAX(FactRecruitment[CloseDate]),REMOVEFILTERS())
+    VAR Cards=GENERATESERIES(1,5,1)
+    VAR Markup=CALCULATE(CONCATENATEX(Cards,
+     VAR CardId=[Value]
+     VAR Heading=SWITCH(CardId,1,"REPORTED HIRES",2,"RECRUITMENT SPEND",3,"QUALIFICATION RATE",4,"APPLICANT-TO-HIRE",5,"180-DAY RETENTION")
+     VAR Metric=SWITCH(CardId,1,[Reported Hires],2,[Recruitment Spend],3,[Qualification Rate],4,[Applicant to Hire Rate],5,[180-Day Retention Rate])
+     VAR MetricFormat=SWITCH(CardId,1,"#,0",2,"€#,0,,.00""m""","0.0%")
+     VAR Rate=SWITCH(CardId,3,[Qualification Rate],4,[Applicant to Hire Rate],5,[180-Day Retention Rate])
+     VAR RateLabel=SWITCH(CardId,3,"QUALIFIED",4,"HIRED",5,"RETAINED")
+     VAR Insight=IF(ISBLANK(Metric),IF(CardId=5,"No eligible 180-day cohort in selected scope.","No recruitment observations in selected scope."),SWITCH(CardId,1,FORMAT([Offer Acceptance Rate],"0.0%") & " offer acceptance; " & FORMAT([Applicants per Hire],"0.0") & " applicants per hire.",2,"Agency fees " & FORMAT([Agency Fees Share],"0.0%") & "; internal recruitment " & FORMAT([Internal Recruitment Cost Share],"0.0%") & " of spend.",3,FORMAT([Qualified Applicants],"#,0") & " qualified from " & FORMAT([Total Applicants],"#,0") & " applicants.",4,FORMAT([Reported Hires],"#,0") & " hires from " & FORMAT([Total Applicants],"#,0") & " applicants.",5,FORMAT([180-Day Retained Hires],"#,0") & " retained from " & FORMAT([180-Day Eligible Hires],"#,0") & " eligible hires."))
+     VAR MoMIndicator=SWITCH(CardId,1,[Light - UI - MoM Hires HTML],2,[Light - UI - MoM Spend HTML],3,[UI - MoM Qualification HTML],4,[Light - UI - MoM Applicant Conversion HTML],5,[Light - UI - MoM Retention HTML])
+    
+    
+     VAR HasOwnRate=CardId>=3
+     VAR HasReadingScale=FALSE()
+     VAR IsDark=FALSE()
+     VAR Ink=IF(IsDark,"#FFFFFF","#222831")
+     VAR Muted=IF(IsDark,"#E4DDEA","#525B65")
+     VAR Headline=IF(ISBLANK(Metric),UNICHAR(8212),FORMAT(Metric,MetricFormat,"en-US"))
+     VAR RingText=IF(ISBLANK(Rate),UNICHAR(8212),FORMAT(Rate,"0.0%","en-US"))
+     VAR Active=IF(ISBLANK(Rate),0,ROUND(MAX(0,MIN(1,Rate))*40,0))
+     VAR Accent=IF(IsDark,"#E491C9","#982598")
+     VAR Track=IF(IsDark,"#605A7B","#DFD4E0")
+     VAR Neutral=IF(IsDark,"#E491C9","#982598")
+     VAR Segments=CONCATENATEX(GENERATESERIES(0,39,1),"<g transform='rotate(" & FORMAT([Value]*9,"0","en-US") & " 60 60)'><rect x='57.7' y='5' width='4.6' height='13' rx='1.3' fill='" & IF(HasOwnRate,IF([Value]<Active,Accent,Track),Neutral) & "'/></g>","",[Value],ASC)
+     VAR NeutralLabel=SWITCH(CardId,1,"HIRES",2,"SPEND","")
+     VAR UnitIcon=IF(CardId=1,"person",UNICHAR(8364))
+     VAR NeutralContent=IF(UnitIcon="person","<circle cx='60' cy='49' r='8' fill='none' stroke='" & Ink & "' stroke-width='2.2'/><path d='M44 76v-6c0-12 32-12 32 0v6M40 79h40' fill='none' stroke='" & Ink & "' stroke-width='2.2' stroke-linecap='round'/>","<text x='60' y='69' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='28' font-weight='400' fill='" & Ink & "'>" & UnitIcon & "</text>")
+     VAR Ring=IF(HasReadingScale,"","<div style='width:104px;flex:none;text-align:center'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='84' height='84' style='display:block;margin:0 auto' role='img' aria-label='" & IF(HasOwnRate,Heading & " " & RingText,"Decorative unit ring; " & Heading & " " & Headline & "; no progress target") & "'>" & Segments & IF(HasOwnRate,"<text x='60' y='65' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='22' font-weight='500' fill='" & Ink & "'>" & RingText & "</text>",NeutralContent) & "</svg><div style='font-size:15px;line-height:18px;color:" & Muted & ";margin-top:-4px;white-space:nowrap'>" & IF(HasOwnRate,RateLabel,NeutralLabel) & "</div></div>")
+     VAR ScalePosition=IF(ISBLANK(Metric),BLANK(),MAX(0,MIN(1,DIVIDE(Metric-1,4))))
+     VAR ReadingScale=IF(HasReadingScale,"<div style='width:240px;max-width:100%;margin-top:6px'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 34' width='240' height='34' style='display:block;width:100%;height:34px' role='img' aria-label='Observed performance score " & Headline & "; scale 1 to 5, no target bands'><defs><linearGradient id='performance-reading-scale' x1='0' x2='1'><stop offset='0%' stop-color='#E7DCEB'/><stop offset='50%' stop-color='#C975C5'/><stop offset='100%' stop-color='#982598'/></linearGradient></defs><rect x='7' y='5' width='222' height='7' rx='3.5' fill='url(#performance-reading-scale)'/>" & IF(ISBLANK(ScalePosition),"","<rect x='" & FORMAT(7+222*ScalePosition-1.5,"0.0","en-US") & "' y='1' width='3' height='15' rx='1' fill='#222831' stroke='#FFFFFF' stroke-width='1'/>") & "<g font-family='Segoe UI,Arial,sans-serif' font-size='14' fill='#525B65' text-anchor='middle'><text x='7' y='31'>1</text><text x='62.5' y='31'>2</text><text x='118' y='31'>3</text><text x='173.5' y='31'>4</text><text x='229' y='31'>5</text></g></svg></div>","")
+     VAR Evidence=SWITCH(CardId,1,"<div style='font-size:16px;line-height:23px;margin-top:4px'>" & FORMAT([Average Time to Fill],"0.0") & " d average time to fill</div>",2,"<div style='font-size:16px;line-height:23px;margin-top:4px'>" & FORMAT([Cost per Hire],"€#,0") & " cost per hire</div>","")
+     RETURN "<section style='box-sizing:border-box;flex:1 1 0;min-width:0;height:208px;padding:14px;background:" & IF(IsDark,"#15173D","#FFFFFF") & ";border:0;border-radius:0;color:" & Ink & ";font-family:Segoe UI,Arial,sans-serif'><div style='font-size:18px;line-height:24px;font-weight:500;color:" & Ink & ";white-space:nowrap'>" & Heading & "</div><div style='display:flex;align-items:center;justify-content:space-between;gap:10px;height:96px;margin-top:2px'><div style='min-width:0'><div style='font-size:32px;line-height:40px;font-weight:400;letter-spacing:-.4px;white-space:nowrap'>" & Headline & "</div>" & MoMIndicator & Evidence & ReadingScale & "</div>" & Ring & "</div><div style='font-size:16px;line-height:22px;font-style:italic;color:" & Muted & ";margin-top:6px;padding-top:8px;border-top:1px solid " & IF(IsDark,"#615B7D","#DFD4E0") & "'>" & Insight & "</div></section>","",[Value],ASC),KEEPFILTERS(DimDate[Date]<=DataEnd))
+     RETURN "<div style='display:flex;gap:14px;width:100%;height:208px;box-sizing:border-box;margin:0;padding:0'>" & Markup & "</div>"
+    // format: @
+
+MEASURE 'Recruitment Measures'[Light - KPI - Quality HTML] =
+    VAR DataEnd=CALCULATE(MAX(FactRecruitment[CloseDate]),REMOVEFILTERS())
+    VAR Cards=GENERATESERIES(1,5,1)
+    VAR Markup=CALCULATE(CONCATENATEX(Cards,
+     VAR CardId=[Value]
+     VAR Heading=SWITCH(CardId,1,"90-DAY QUALITY",2,"180-DAY RETENTION",3,"PERFORMANCE",4,"90-DAY READINESS",5,"180-DAY READINESS")
+     VAR Metric=SWITCH(CardId,1,[90-Day Probation Pass Rate],2,[180-Day Retention Rate],3,[Average Performance Score],4,[90-Day Cohort Coverage],5,[180-Day Cohort Coverage])
+     VAR MetricFormat=IF(CardId=3,"0.00"" / 5""","0.0%")
+     VAR Rate=SWITCH(CardId,1,[90-Day Probation Pass Rate],2,[180-Day Retention Rate],3,[Performance Rating Coverage of Retained],4,[90-Day Cohort Coverage],5,[180-Day Cohort Coverage])
+     VAR RateLabel=SWITCH(CardId,1,"PROBATION PASS",2,"RETAINED",3,"RATED HIRES",4,"90D ELIGIBLE",5,"180D ELIGIBLE")
+     VAR Insight=IF(ISBLANK(Metric),"No eligible observations in the selected scope.",SWITCH(CardId,1,FORMAT([90-Day Passed Probation],"#,0") & " of " & FORMAT([90-Day Eligible Hires],"#,0") & " eligible hires passed probation.",2,FORMAT([180-Day Retained Hires],"#,0") & " of " & FORMAT([180-Day Eligible Hires],"#,0") & " eligible hires retained at 180 days.",3,FORMAT([Performance Rated Hires],"#,0") & " retained hires rated; " & FORMAT([Performance Rating Coverage of Retained],"0.0%") & " coverage.",4,FORMAT([90-Day Eligible Hires],"#,0") & " hires eligible; " & FORMAT([90-Day Not Yet Eligible Hires],"#,0") & " awaiting 90-day maturity.",5,FORMAT([180-Day Eligible Hires],"#,0") & " hires eligible; " & FORMAT([180-Day Not Yet Eligible Hires],"#,0") & " awaiting 180-day maturity."))
+     VAR MoMIndicator=SWITCH(CardId,1,[Light - UI - MoM Quality HTML],2,[Light - UI - MoM Retention HTML],3,[Light - UI - MoM Performance HTML],4,[Light - UI - MoM 90d Readiness HTML],5,[Light - UI - MoM 180d Readiness HTML])
+     VAR HasOwnRate=CardId<>3
+     VAR HasReadingScale=CardId=3
+     VAR IsDark=FALSE()
+     VAR Ink=IF(IsDark,"#FFFFFF","#222831")
+     VAR Muted=IF(IsDark,"#E4DDEA","#525B65")
+     VAR Headline=IF(ISBLANK(Metric),UNICHAR(8212),FORMAT(Metric,MetricFormat,"en-US"))
+     VAR RingText=IF(ISBLANK(Rate),UNICHAR(8212),FORMAT(Rate,"0.0%","en-US"))
+     VAR Active=IF(ISBLANK(Rate),0,ROUND(MAX(0,MIN(1,Rate))*40,0))
+     VAR Accent=IF(IsDark,"#E491C9","#982598")
+     VAR Track=IF(IsDark,"#605A7B","#DFD4E0")
+     VAR Neutral=IF(IsDark,"#E491C9","#982598")
+     VAR Segments=CONCATENATEX(GENERATESERIES(0,39,1),"<g transform='rotate(" & FORMAT([Value]*9,"0","en-US") & " 60 60)'><rect x='57.7' y='5' width='4.6' height='13' rx='1.3' fill='" & IF(HasOwnRate,IF([Value]<Active,Accent,Track),Neutral) & "'/></g>","",[Value],ASC)
+     VAR NeutralLabel=""
+     VAR UnitIcon=""
+     VAR NeutralContent=IF(UnitIcon="person","<circle cx='60' cy='49' r='8' fill='none' stroke='" & Ink & "' stroke-width='2.2'/><path d='M44 76v-6c0-12 32-12 32 0v6M40 79h40' fill='none' stroke='" & Ink & "' stroke-width='2.2' stroke-linecap='round'/>","<text x='60' y='69' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='28' font-weight='400' fill='" & Ink & "'>" & UnitIcon & "</text>")
+     VAR Ring=IF(HasReadingScale,"","<div style='width:104px;flex:none;text-align:center'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='84' height='84' style='display:block;margin:0 auto' role='img' aria-label='" & IF(HasOwnRate,Heading & " " & RingText,"Decorative unit ring; " & Heading & " " & Headline & "; no progress target") & "'>" & Segments & IF(HasOwnRate,"<text x='60' y='65' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='22' font-weight='500' fill='" & Ink & "'>" & RingText & "</text>",NeutralContent) & "</svg><div style='font-size:15px;line-height:18px;color:" & Muted & ";margin-top:-4px;white-space:nowrap'>" & IF(HasOwnRate,RateLabel,NeutralLabel) & "</div></div>")
+     VAR ScalePosition=IF(ISBLANK(Metric),BLANK(),MAX(0,MIN(1,DIVIDE(Metric-1,4))))
+     VAR ReadingScale=IF(HasReadingScale,"<div style='width:240px;max-width:100%;margin-top:6px'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 34' width='240' height='34' style='display:block;width:100%;height:34px' role='img' aria-label='Observed performance score " & Headline & "; scale 1 to 5, no target bands'><defs><linearGradient id='performance-reading-scale' x1='0' x2='1'><stop offset='0%' stop-color='#E7DCEB'/><stop offset='50%' stop-color='#C975C5'/><stop offset='100%' stop-color='#982598'/></linearGradient></defs><rect x='7' y='5' width='222' height='7' rx='3.5' fill='url(#performance-reading-scale)'/>" & IF(ISBLANK(ScalePosition),"","<rect x='" & FORMAT(7+222*ScalePosition-1.5,"0.0","en-US") & "' y='1' width='3' height='15' rx='1' fill='#222831' stroke='#FFFFFF' stroke-width='1'/>") & "<g font-family='Segoe UI,Arial,sans-serif' font-size='14' fill='#525B65' text-anchor='middle'><text x='7' y='31'>1</text><text x='62.5' y='31'>2</text><text x='118' y='31'>3</text><text x='173.5' y='31'>4</text><text x='229' y='31'>5</text></g></svg></div>","")
+     VAR Evidence=""
+     RETURN "<section style='box-sizing:border-box;flex:1 1 0;min-width:0;height:208px;padding:14px;background:" & IF(IsDark,"#15173D","#FFFFFF") & ";border:0;border-radius:0;color:" & Ink & ";font-family:Segoe UI,Arial,sans-serif'><div style='font-size:18px;line-height:24px;font-weight:500;color:" & Ink & ";white-space:nowrap'>" & Heading & "</div><div style='display:flex;align-items:center;justify-content:space-between;gap:10px;height:96px;margin-top:2px'><div style='min-width:0'><div style='font-size:32px;line-height:40px;font-weight:400;letter-spacing:-.4px;white-space:nowrap'>" & Headline & "</div>" & MoMIndicator & Evidence & ReadingScale & "</div>" & Ring & "</div><div style='font-size:16px;line-height:22px;font-style:italic;color:" & Muted & ";margin-top:6px;padding-top:8px;border-top:1px solid " & IF(IsDark,"#615B7D","#DFD4E0") & "'>" & Insight & "</div></section>","",[Value],ASC),KEEPFILTERS(DimDate[Date]<=DataEnd))
+     RETURN "<div style='display:flex;gap:14px;width:100%;height:208px;box-sizing:border-box;margin:0;padding:0'>" & Markup & "</div>"
+
+MEASURE 'Recruitment Measures'[Light - KPI - Provider HTML] =
+    VAR DataEnd=CALCULATE(MAX(FactRecruitment[CloseDate]),REMOVEFILTERS())
+    VAR Cards=GENERATESERIES(1,5,1)
+    VAR Markup=CALCULATE(CONCATENATEX(Cards,
+     VAR CardId=[Value]
+     VAR Heading=SWITCH(CardId,1,"RECRUITMENT SPEND",2,"COST PER HIRE",3,"RETAINED HIRE COST",4,"ACTIVE PROVIDERS",5,"HIRES / €1,000")
+     VAR Metric=SWITCH(CardId,1,[Recruitment Spend],2,[Cost per Hire],3,[Cost per 180-Day Retained Hire],4,[Active Providers],5,[Hires per EUR 1000])
+     VAR MetricFormat=SWITCH(CardId,1,"€#,0,,.00""m""",2,"€#,0",3,"€#,0",4,"#,0",5,"0.00")
+     VAR Rate=SWITCH(CardId,1,[Agency Fees Share],2,[Qualification Rate],3,[180-Day Retention Rate],4,[Campaign Hiring Success Rate],5,[90-Day Probation Pass Rate])
+     VAR RateLabel=SWITCH(CardId,1,"AGENCY SHARE",2,"QUALIFICATION",3,"RETENTION",4,"CAMPAIGN HITS",5,"90-DAY QUALITY")
+     VAR Insight=IF(ISBLANK(Metric),"No eligible observations in the selected scope.",SWITCH(CardId,1,"Agency fees " & FORMAT([Agency Fees Share],"0.0%") & "; internal recruitment " & FORMAT([Internal Recruitment Cost Share],"0.0%") & " of spend.",2,"All-source cost " & FORMAT([Light - Benchmark - All Sources Cost per Hire],"€#,0") & "; " & FORMAT([Applicants per Hire],"0.0") & " applicants per hire.",3,FORMAT([180-Day Retained Hires],"#,0") & " retained hires from " & FORMAT([180-Day Eligible Hires],"#,0") & " eligible; costs use mature cohorts.",4,FORMAT([Campaigns],"#,0") & " campaigns across " & FORMAT([Active Channels],"#,0") & " active recruitment channels.",5,IF(ISBLANK([90-Day Probation Pass Rate]),FORMAT([Reported Hires],"#,0") & " reported hires from " & FORMAT([Qualified Applicants],"#,0") & " qualified applicants.",FORMAT([Qualified Applicant to Hire Rate],"0.0%") & " qualified-to-hire conversion; " & FORMAT([90-Day Probation Pass Rate],"0.0%") & " probation pass.")))
+     VAR MoMIndicator=""
+     VAR HasOwnRate=FALSE()
+     VAR HasReadingScale=FALSE()
+     VAR IsDark=FALSE()
+     VAR Ink=IF(IsDark,"#FFFFFF","#222831")
+     VAR Muted=IF(IsDark,"#E4DDEA","#525B65")
+     VAR Headline=IF(ISBLANK(Metric),UNICHAR(8212),FORMAT(Metric,MetricFormat,"en-US"))
+     VAR RingText=IF(ISBLANK(Rate),UNICHAR(8212),FORMAT(Rate,"0.0%","en-US"))
+     VAR Active=IF(ISBLANK(Rate),0,ROUND(MAX(0,MIN(1,Rate))*40,0))
+     VAR Accent=IF(IsDark,"#E491C9","#982598")
+     VAR Track=IF(IsDark,"#605A7B","#DFD4E0")
+     VAR Neutral=IF(IsDark,"#E491C9","#982598")
+     VAR Segments=CONCATENATEX(GENERATESERIES(0,39,1),"<g transform='rotate(" & FORMAT([Value]*9,"0","en-US") & " 60 60)'><rect x='57.7' y='5' width='4.6' height='13' rx='1.3' fill='" & IF(HasOwnRate,IF([Value]<Active,Accent,Track),Neutral) & "'/></g>","",[Value],ASC)
+     VAR NeutralLabel=SWITCH(CardId,1,"SPEND",2,"COST / HIRE",3,"RETAINED COST",4,"PROVIDERS",5,"HIRES / " & UNICHAR(8364) & "1K")
+     VAR UnitIcon=SWITCH(CardId,4,"person",5,UNICHAR(8364)&"1K",UNICHAR(8364))
+     VAR NeutralContent=IF(UnitIcon="person","<circle cx='60' cy='49' r='8' fill='none' stroke='" & Ink & "' stroke-width='2.2'/><path d='M44 76v-6c0-12 32-12 32 0v6M40 79h40' fill='none' stroke='" & Ink & "' stroke-width='2.2' stroke-linecap='round'/>","<text x='60' y='69' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='28' font-weight='400' fill='" & Ink & "'>" & UnitIcon & "</text>")
+     VAR Ring=IF(HasReadingScale,"","<div style='width:104px;flex:none;text-align:center'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='84' height='84' style='display:block;margin:0 auto' role='img' aria-label='" & IF(HasOwnRate,Heading & " " & RingText,"Decorative unit ring; " & Heading & " " & Headline & "; no progress target") & "'>" & Segments & IF(HasOwnRate,"<text x='60' y='65' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='22' font-weight='500' fill='" & Ink & "'>" & RingText & "</text>",NeutralContent) & "</svg><div style='font-size:15px;line-height:18px;color:" & Muted & ";margin-top:-4px;white-space:nowrap'>" & IF(HasOwnRate,RateLabel,NeutralLabel) & "</div></div>")
+     VAR ScalePosition=IF(ISBLANK(Metric),BLANK(),MAX(0,MIN(1,DIVIDE(Metric-1,4))))
+     VAR ReadingScale=IF(HasReadingScale,"<div style='width:240px;max-width:100%;margin-top:6px'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 34' width='240' height='34' style='display:block;width:100%;height:34px' role='img' aria-label='Observed performance score " & Headline & "; scale 1 to 5, no target bands'><defs><linearGradient id='performance-reading-scale' x1='0' x2='1'><stop offset='0%' stop-color='#E7DCEB'/><stop offset='50%' stop-color='#C975C5'/><stop offset='100%' stop-color='#982598'/></linearGradient></defs><rect x='7' y='5' width='222' height='7' rx='3.5' fill='url(#performance-reading-scale)'/>" & IF(ISBLANK(ScalePosition),"","<rect x='" & FORMAT(7+222*ScalePosition-1.5,"0.0","en-US") & "' y='1' width='3' height='15' rx='1' fill='#222831' stroke='#FFFFFF' stroke-width='1'/>") & "<g font-family='Segoe UI,Arial,sans-serif' font-size='14' fill='#525B65' text-anchor='middle'><text x='7' y='31'>1</text><text x='62.5' y='31'>2</text><text x='118' y='31'>3</text><text x='173.5' y='31'>4</text><text x='229' y='31'>5</text></g></svg></div>","")
+     VAR Evidence=""
+     RETURN "<section style='box-sizing:border-box;flex:1 1 0;min-width:0;height:208px;padding:14px;background:" & IF(IsDark,"#15173D","#FFFFFF") & ";border:0;border-radius:0;color:" & Ink & ";font-family:Segoe UI,Arial,sans-serif'><div style='font-size:18px;line-height:24px;font-weight:500;color:" & Ink & ";white-space:nowrap'>" & Heading & "</div><div style='display:flex;align-items:center;justify-content:space-between;gap:10px;height:96px;margin-top:2px'><div style='min-width:0'><div style='font-size:32px;line-height:40px;font-weight:400;letter-spacing:-.4px;white-space:nowrap'>" & Headline & "</div>" & MoMIndicator & Evidence & ReadingScale & "</div>" & Ring & "</div><div style='font-size:16px;line-height:22px;font-style:italic;color:" & Muted & ";margin-top:6px;padding-top:8px;border-top:1px solid " & IF(IsDark,"#615B7D","#DFD4E0") & "'>" & Insight & "</div></section>","",[Value],ASC),KEEPFILTERS(DimDate[Date]<=DataEnd))
+     RETURN "<div style='display:flex;gap:14px;width:100%;height:208px;box-sizing:border-box;margin:0;padding:0'>" & Markup & "</div>"
+
+MEASURE 'Recruitment Measures'[Light - Benchmark - All Sources Cost per Hire] =
+    CALCULATE([Cost per Hire],REMOVEFILTERS(DimChannel))
+    // format: €#,0
+
+MEASURE 'Recruitment Measures'[Light - Benchmark - All Sources Retained Hire Cost] =
+    CALCULATE([Cost per 180-Day Retained Hire],REMOVEFILTERS(DimChannel))
+    // format: €#,0
+
+MEASURE 'Recruitment Measures'[Light - Benchmark - All Sources Cost per Qualified] =
+    CALCULATE([Cost per Qualified Applicant],REMOVEFILTERS(DimChannel))
+    // format: €#,0
+
+MEASURE 'Recruitment Measures'[Light - Profile - Channel Switches HTML] =
+    VAR IncludedHires = [Reported Hires]
+    VAR IncludedGroups = VALUES(DimChannel[ChannelGroup])
+    VAR SourceGroups = CALCULATETABLE(VALUES(DimChannel[ChannelGroup]),REMOVEFILTERS(DimChannel))
+    VAR RenderedCards = CONCATENATEX(SourceGroups,
+     VAR GroupName = DimChannel[ChannelGroup]
+     VAR IsIncluded = CONTAINS(IncludedGroups,DimChannel[ChannelGroup],GroupName)
+     VAR GroupHires = IF(IsIncluded,CALCULATE([Reported Hires],KEEPFILTERS(DimChannel[ChannelGroup]=GroupName)))
+     VAR HireShare = DIVIDE(GroupHires,IncludedHires)
+     VAR HasActivity = GroupHires > 0 && IncludedHires > 0
+     VAR BarWidth = FORMAT(IF(HasActivity,MAX(0,MIN(100,HireShare*100)),0),"0.00","en-US")
+     VAR CardState = IF(NOT IsIncluded," excluded",IF(HasActivity," included"," inactive"))
+     RETURN "<section class='ccx-card" & CardState & "'><div class='ccx-label'>" & GroupName & "</div><div class='ccx-value'>" & IF(HasActivity,FORMAT(HireShare,"0.0%","en-US"),"—") & "</div><div class='ccx-evidence'>" & IF(HasActivity,FORMAT(GroupHires,"#,0","en-US") & " of " & FORMAT(IncludedHires,"#,0","en-US") & " included hires",IF(NOT IsIncluded,"Excluded from the current mix","No hires in the current selection")) & "</div><div class='ccx-track' role='img' aria-label='" & GroupName & " share of included hires'><i style='width:" & BarWidth & "%'></i></div></section>",
+     "",SWITCH(DimChannel[ChannelGroup],"Paid advertising",0,"Internal sourcing",1,"Employee networks",2,"External recruiters",3,4),ASC)
+    VAR GroupCount = COALESCE(COUNTROWS(IncludedGroups),0)
+    RETURN
+    "<style>.ccx,.ccx *{box-sizing:border-box}.ccx{height:678px;padding:16px 18px;background:linear-gradient(145deg,#15173D 0%,#211C45 100%);font-family:Segoe UI,Arial,sans-serif;color:#FFFFFF;overflow:hidden}.ccx-head{height:66px}.ccx-title{font-size:21px;line-height:27px;font-weight:600;letter-spacing:-.3px}.ccx-sub{font-size:14px;line-height:20px;color:#DED4E3;margin-top:4px;max-width:calc(100% - 100px);white-space:nowrap}.ccx-cards{display:flex;flex-direction:column;gap:14px}.ccx-card{height:114px;padding:10px 96px 10px 16px;position:relative;background:#222449;border:1px solid #3C3B61;border-radius:9px;box-shadow:0 5px 12px rgba(0,0,0,.12);overflow:hidden}.ccx-card:before{content:'';position:absolute;top:13px;bottom:13px;left:0;width:3px;background:#E491C9;border-radius:2px}.ccx-label{font-size:16px;line-height:23px;font-weight:600;color:#F9F7FA;white-space:nowrap}.ccx-value{font-size:30px;line-height:35px;font-weight:500;color:#FFFFFF;letter-spacing:-.6px;font-variant-numeric:tabular-nums}.ccx-evidence{font-size:14px;line-height:19px;color:#DED8E7;white-space:nowrap}.ccx-track{position:absolute;left:16px;right:16px;bottom:9px;height:5px;background:#414365;border-radius:4px;overflow:hidden}.ccx-track i{display:block;height:100%;background:linear-gradient(90deg,#BA55BB,#E491C9);border-radius:4px}.ccx-card.excluded,.ccx-card.inactive{background:#1B1D3E;border-color:#303255}.ccx-card.excluded:before,.ccx-card.inactive:before{background:#626581}.ccx-card.excluded .ccx-label,.ccx-card.excluded .ccx-value,.ccx-card.inactive .ccx-value{color:#B8B9CC}.ccx-footer{display:flex;gap:28px;margin-top:16px;padding:13px 2px 0;border-top:1px solid #41405E}.ccx-stat{flex:1;min-width:0}.ccx-stat+.ccx-stat{padding-left:24px;border-left:1px solid #41405E}.ccx-stat strong{display:block;font-size:23px;line-height:28px;font-weight:500;color:#F1E9E9}.ccx-stat span{font-size:14px;line-height:20px;color:#D9D2E2}.ccx-stat:last-child strong{color:#E491C9}</style><div class='ccx'><header class='ccx-head'><div class='ccx-title'>Channel contribution</div><div class='ccx-sub'>Share of included hires · switch groups to compare</div></header><div class='ccx-cards'>" & RenderedCards & "</div><footer class='ccx-footer'><div class='ccx-stat'><strong>" & IF(ISBLANK(IncludedHires),"—",FORMAT(IncludedHires,"#,0","en-US")) & "</strong><span>Included hires</span></div><div class='ccx-stat'><strong>" & FORMAT(GroupCount,"0","en-US") & " / " & FORMAT(COUNTROWS(SourceGroups),"0","en-US") & "</strong><span>Groups included</span></div></footer></div>"
+
+MEASURE 'Recruitment Measures'[Light - KPI Story - Journey Left HTML] =
+    "<style>.cf2{height:208px;box-sizing:border-box;padding:14px 18px;background:#FFFFFF;border-radius:0px;font-family:Segoe UI,Arial;color:#15173D;overflow:hidden}.cf2 *{box-sizing:border-box}.cf2 .cap{font-size:16px;line-height:22px;font-weight:600;letter-spacing:.5px}.cf2 .value{font-size:32px;line-height:40px;font-weight:400;margin-top:8px}.cf2 .evidence{font-size:16px;line-height:22px;color:#555555}.cf2 .mom:empty{display:none}.cf2 .mom{height:22px;margin-top:2px}.cf2 .context{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;margin-top:7px;padding-top:8px}.cf2 .subtitle{font-style:italic;font-size:16px;line-height:22px;color:#555555;margin-top:2px}.cf2 .steps{display:flex;gap:14px;margin-top:16px}.cf2 .step{flex:1;min-width:0}.cf2 .num{font-size:26px;line-height:34px;font-weight:400;white-space:nowrap}.cf2 .label{font-size:16px;line-height:22px;white-space:nowrap}.cf2 .basis{font-size:16px;line-height:22px;color:#555555;white-space:nowrap}.cf2 .track{height:5px;background:#F1E9E9;border-radius:5px;margin-top:9px;overflow:hidden}.cf2 .foot{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;padding-top:9px;margin-top:10px}</style><div class='cf2'><div class='cap'>APPLICANT-TO-HIRE YIELD</div><div class='value'>" & IF(ISBLANK([Applicant to Hire Rate]),"—",FORMAT([Applicant to Hire Rate],"0.0%","en-US")) & "</div><div class='evidence'>" & FORMAT([Reported Hires],"#,0","en-US") & " hires / " & FORMAT([Total Applicants],"#,0","en-US") & " applicants" & "</div><div class='mom'>" & COALESCE([Light - UI - MoM Applicant Conversion HTML],"") & "</div><div class='context'>" & IF([Reported Hires]>0,"1 reported hire per " & FORMAT(DIVIDE([Total Applicants],[Reported Hires]),"0.0","en-US") & " applicants.","No reported hires in this selection.") & "</div></div>"
+
+MEASURE 'Recruitment Measures'[Light - KPI Story - Journey Center HTML] =
+    "<style>.cf2{height:208px;box-sizing:border-box;padding:14px 18px;background:#FFFFFF;border-radius:0px;font-family:Segoe UI,Arial;color:#15173D;overflow:hidden}.cf2 *{box-sizing:border-box}.cf2 .cap{font-size:16px;line-height:22px;font-weight:600;letter-spacing:.5px}.cf2 .value{font-size:32px;line-height:40px;font-weight:400;margin-top:8px}.cf2 .evidence{font-size:16px;line-height:22px;color:#555555}.cf2 .mom:empty{display:none}.cf2 .mom{height:22px;margin-top:2px}.cf2 .context{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;margin-top:7px;padding-top:8px}.cf2 .subtitle{font-style:italic;font-size:16px;line-height:22px;color:#555555;margin-top:2px}.cf2 .steps{display:flex;gap:14px;margin-top:16px}.cf2 .step{flex:1;min-width:0}.cf2 .num{font-size:26px;line-height:34px;font-weight:400;white-space:nowrap}.cf2 .label{font-size:16px;line-height:22px;white-space:nowrap}.cf2 .basis{font-size:16px;line-height:22px;color:#555555;white-space:nowrap}.cf2 .track{height:5px;background:#F1E9E9;border-radius:5px;margin-top:9px;overflow:hidden}.cf2 .foot{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;padding-top:9px;margin-top:10px}.cf2 .cap{padding-right:160px}.cf2 .subtitle{font-style:italic;padding-right:160px}.cf2 .foot{font-style:italic;white-space:normal}</style><div class='cf2'><div class='cap'>RECRUITMENT PIPELINE</div><div class='subtitle'>How does reported volume narrow across the funnel?</div><div class='steps'>" & "<div class='step'><div class='num'>" & IF(ISBLANK([Total Applicants]),"—",FORMAT([Total Applicants],"#,0","en-US")) & "</div><div class='label'>Applicants</div><div class='track'><div style='height:5px;background:#982598;width:" & FORMAT(COALESCE(DIVIDE([Total Applicants],[Total Applicants]),0)*100,"0.0","en-US") & "%'></div></div></div>" & "<div class='step'><div class='num'>" & IF(ISBLANK([Qualified Applicants]),"—",FORMAT([Qualified Applicants],"#,0","en-US")) & "</div><div class='label'>Qualified</div><div class='track'><div style='height:5px;background:#982598;width:" & FORMAT(COALESCE(DIVIDE([Qualified Applicants],[Total Applicants]),0)*100,"0.0","en-US") & "%'></div></div></div>" & "<div class='step'><div class='num'>" & IF(ISBLANK([Interviewed Candidates]),"—",FORMAT([Interviewed Candidates],"#,0","en-US")) & "</div><div class='label'>Interviewed</div><div class='track'><div style='height:5px;background:#982598;width:" & FORMAT(COALESCE(DIVIDE([Interviewed Candidates],[Total Applicants]),0)*100,"0.0","en-US") & "%'></div></div></div>" & "<div class='step'><div class='num'>" & IF(ISBLANK([Offers]),"—",FORMAT([Offers],"#,0","en-US")) & "</div><div class='label'>Offers</div><div class='track'><div style='height:5px;background:#982598;width:" & FORMAT(COALESCE(DIVIDE([Offers],[Total Applicants]),0)*100,"0.0","en-US") & "%'></div></div></div>" & "<div class='step'><div class='num'>" & IF(ISBLANK([Accepted Offers]),"—",FORMAT([Accepted Offers],"#,0","en-US")) & "</div><div class='label'>Accepted</div><div class='track'><div style='height:5px;background:#982598;width:" & FORMAT(COALESCE(DIVIDE([Accepted Offers],[Total Applicants]),0)*100,"0.0","en-US") & "%'></div></div></div>" & "<div class='step'><div class='num'>" & IF(ISBLANK([Reported Hires]),"—",FORMAT([Reported Hires],"#,0","en-US")) & "</div><div class='label'>Hires</div><div class='track'><div style='height:5px;background:#982598;width:" & FORMAT(COALESCE(DIVIDE([Reported Hires],[Total Applicants]),0)*100,"0.0","en-US") & "%'></div></div></div>" & "</div><div class='foot'>" & "Bars show each stage as a share of applicants; source-reported contributions, not unique people." & "</div></div>"
+
+MEASURE 'Recruitment Measures'[Light - KPI Story - Journey Right HTML] =
+    VAR Steps = UNION(ROW("@Step","Applicants → qualified","@Drop",[Total Applicants]-[Qualified Applicants],"@Base",[Total Applicants],"@Order",0),ROW("@Step","Qualified → interviewed","@Drop",[Qualified Applicants]-[Interviewed Candidates],"@Base",[Qualified Applicants],"@Order",1),ROW("@Step","Interviewed → offers","@Drop",[Interviewed Candidates]-[Offers],"@Base",[Interviewed Candidates],"@Order",2),ROW("@Step","Offers → accepted","@Drop",[Offers]-[Accepted Offers],"@Base",[Offers],"@Order",3),ROW("@Step","Accepted → hires","@Drop",[Accepted Offers]-[Reported Hires],"@Base",[Accepted Offers],"@Order",4))
+    VAR Ranked = TOPN(1,FILTER(Steps,[@Base]>0 && [@Drop]>=0),[@Drop],DESC,[@Order],ASC)
+    VAR StageName = CONCATENATEX(Ranked,[@Step],", ")
+    VAR StageGap = MAXX(Ranked,[@Drop])
+    VAR GapRate = DIVIDE(StageGap,MAXX(Ranked,[@Base]))
+    RETURN "<style>.cf2{height:208px;box-sizing:border-box;padding:14px 18px;background:#FFFFFF;border-radius:0px;font-family:Segoe UI,Arial;color:#15173D;overflow:hidden}.cf2 *{box-sizing:border-box}.cf2 .cap{font-size:16px;line-height:22px;font-weight:600;letter-spacing:.5px}.cf2 .value{font-size:32px;line-height:40px;font-weight:400;margin-top:8px}.cf2 .evidence{font-size:16px;line-height:22px;color:#555555}.cf2 .mom:empty{display:none}.cf2 .mom{height:22px;margin-top:2px}.cf2 .context{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;margin-top:7px;padding-top:8px}.cf2 .subtitle{font-style:italic;font-size:16px;line-height:22px;color:#555555;margin-top:2px}.cf2 .steps{display:flex;gap:14px;margin-top:16px}.cf2 .step{flex:1;min-width:0}.cf2 .num{font-size:26px;line-height:34px;font-weight:400;white-space:nowrap}.cf2 .label{font-size:16px;line-height:22px;white-space:nowrap}.cf2 .basis{font-size:16px;line-height:22px;color:#555555;white-space:nowrap}.cf2 .track{height:5px;background:#F1E9E9;border-radius:5px;margin-top:9px;overflow:hidden}.cf2 .foot{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;padding-top:9px;margin-top:10px}</style><div class='cf2'><div class='cap'>LARGEST STAGE DIFFERENCE</div><div class='value'>" & IF(ISBLANK(StageGap),"—",FORMAT(StageGap,"#,0","en-US")) & "</div><div class='evidence'>" & StageName & "</div><div class='mom'>" & "" & "</div><div class='context'>" & IF(ISBLANK(GapRate),"No supported stage comparison.",FORMAT(GapRate,"0.0%","en-US") & " of the preceding stage. Largest count difference; not a cohort loss estimate.") & "</div></div>"
+
+MEASURE 'Recruitment Measures'[Light - KPI Story - Conversion Left HTML] =
+    "<style>.cf2{height:208px;box-sizing:border-box;padding:14px 18px;background:#FFFFFF;border-radius:0px;font-family:Segoe UI,Arial;color:#15173D;overflow:hidden}.cf2 *{box-sizing:border-box}.cf2 .cap{font-size:16px;line-height:22px;font-weight:600;letter-spacing:.5px}.cf2 .value{font-size:32px;line-height:40px;font-weight:400;margin-top:8px}.cf2 .evidence{font-size:16px;line-height:22px;color:#555555}.cf2 .mom:empty{display:none}.cf2 .mom{height:22px;margin-top:2px}.cf2 .context{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;margin-top:7px;padding-top:8px}.cf2 .subtitle{font-style:italic;font-size:16px;line-height:22px;color:#555555;margin-top:2px}.cf2 .steps{display:flex;gap:14px;margin-top:16px}.cf2 .step{flex:1;min-width:0}.cf2 .num{font-size:26px;line-height:34px;font-weight:400;white-space:nowrap}.cf2 .label{font-size:16px;line-height:22px;white-space:nowrap}.cf2 .basis{font-size:16px;line-height:22px;color:#555555;white-space:nowrap}.cf2 .track{height:5px;background:#F1E9E9;border-radius:5px;margin-top:9px;overflow:hidden}.cf2 .foot{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;padding-top:9px;margin-top:10px}</style><div class='cf2'><div class='cap'>QUALIFIED-TO-HIRE YIELD</div><div class='value'>" & IF(ISBLANK([Qualified Applicant to Hire Rate]),"—",FORMAT([Qualified Applicant to Hire Rate],"0.0%","en-US")) & "</div><div class='evidence'>" & FORMAT([Reported Hires],"#,0","en-US") & " hires / " & FORMAT([Qualified Applicants],"#,0","en-US") & " qualified" & "</div><div class='mom'>" & COALESCE([Light - UI - MoM Qualified Conversion HTML],"") & "</div><div class='context'>" & IF([Reported Hires]>0,"1 hire per " & FORMAT(DIVIDE([Qualified Applicants],[Reported Hires]),"0.0","en-US") & " qualified applicants.","No reported hires in this selection.") & "</div></div>"
+
+MEASURE 'Recruitment Measures'[Light - KPI Story - Conversion Center HTML] =
+    "<style>.cf2{height:208px;box-sizing:border-box;padding:14px 18px;background:#FFFFFF;border-radius:0px;font-family:Segoe UI,Arial;color:#15173D;overflow:hidden}.cf2 *{box-sizing:border-box}.cf2 .cap{font-size:16px;line-height:22px;font-weight:600;letter-spacing:.5px}.cf2 .value{font-size:32px;line-height:40px;font-weight:400;margin-top:8px}.cf2 .evidence{font-size:16px;line-height:22px;color:#555555}.cf2 .mom:empty{display:none}.cf2 .mom{height:22px;margin-top:2px}.cf2 .context{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;margin-top:7px;padding-top:8px}.cf2 .subtitle{font-style:italic;font-size:16px;line-height:22px;color:#555555;margin-top:2px}.cf2 .steps{display:flex;gap:14px;margin-top:16px}.cf2 .step{flex:1;min-width:0}.cf2 .num{font-size:26px;line-height:34px;font-weight:400;white-space:nowrap}.cf2 .label{font-size:16px;line-height:22px;white-space:nowrap}.cf2 .basis{font-size:16px;line-height:22px;color:#555555;white-space:nowrap}.cf2 .track{height:5px;background:#F1E9E9;border-radius:5px;margin-top:9px;overflow:hidden}.cf2 .foot{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;padding-top:9px;margin-top:10px}.cf2 .cap{padding-right:160px}.cf2 .subtitle{font-style:italic;padding-right:160px}.cf2 .foot{font-style:italic;white-space:normal}</style><div class='cf2'><div class='cap'>STAGE EFFICIENCY</div><div class='subtitle'>Which step retains the smallest share of reported contributions?</div><div class='steps'>" & "<div class='step'><div class='num'>" & IF(ISBLANK(DIVIDE([Qualified Applicants],[Total Applicants])),"—",FORMAT(DIVIDE([Qualified Applicants],[Total Applicants]),"0.0%","en-US")) & "</div><div class='label'>Applicants → qualified</div><div class='basis'>" & FORMAT([Qualified Applicants],"#,0","en-US") & " / " & FORMAT([Total Applicants],"#,0","en-US") & "</div></div>" & "<div class='step'><div class='num'>" & IF(ISBLANK(DIVIDE([Interviewed Candidates],[Qualified Applicants])),"—",FORMAT(DIVIDE([Interviewed Candidates],[Qualified Applicants]),"0.0%","en-US")) & "</div><div class='label'>Qualified → interviewed</div><div class='basis'>" & FORMAT([Interviewed Candidates],"#,0","en-US") & " / " & FORMAT([Qualified Applicants],"#,0","en-US") & "</div></div>" & "<div class='step'><div class='num'>" & IF(ISBLANK(DIVIDE([Offers],[Interviewed Candidates])),"—",FORMAT(DIVIDE([Offers],[Interviewed Candidates]),"0.0%","en-US")) & "</div><div class='label'>Interviewed → offers</div><div class='basis'>" & FORMAT([Offers],"#,0","en-US") & " / " & FORMAT([Interviewed Candidates],"#,0","en-US") & "</div></div>" & "<div class='step'><div class='num'>" & IF(ISBLANK(DIVIDE([Accepted Offers],[Offers])),"—",FORMAT(DIVIDE([Accepted Offers],[Offers]),"0.0%","en-US")) & "</div><div class='label'>Offers → accepted</div><div class='basis'>" & FORMAT([Accepted Offers],"#,0","en-US") & " / " & FORMAT([Offers],"#,0","en-US") & "</div></div>" & "<div class='step'><div class='num'>" & IF(ISBLANK(DIVIDE([Reported Hires],[Accepted Offers])),"—",FORMAT(DIVIDE([Reported Hires],[Accepted Offers]),"0.0%","en-US")) & "</div><div class='label'>Accepted → hires</div><div class='basis'>" & FORMAT([Reported Hires],"#,0","en-US") & " / " & FORMAT([Accepted Offers],"#,0","en-US") & "</div></div>" & "</div><div class='foot'>" & "Read each percentage against its own preceding stage; these are contribution ratios." & "</div></div>"
+
+MEASURE 'Recruitment Measures'[Light - KPI Story - Conversion Right HTML] =
+    VAR Gap = IF([Offers]>=[Accepted Offers],[Offers]-[Accepted Offers])
+    RETURN "<style>.cf2{height:208px;box-sizing:border-box;padding:14px 18px;background:#FFFFFF;border-radius:0px;font-family:Segoe UI,Arial;color:#15173D;overflow:hidden}.cf2 *{box-sizing:border-box}.cf2 .cap{font-size:16px;line-height:22px;font-weight:600;letter-spacing:.5px}.cf2 .value{font-size:32px;line-height:40px;font-weight:400;margin-top:8px}.cf2 .evidence{font-size:16px;line-height:22px;color:#555555}.cf2 .mom:empty{display:none}.cf2 .mom{height:22px;margin-top:2px}.cf2 .context{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;margin-top:7px;padding-top:8px}.cf2 .subtitle{font-style:italic;font-size:16px;line-height:22px;color:#555555;margin-top:2px}.cf2 .steps{display:flex;gap:14px;margin-top:16px}.cf2 .step{flex:1;min-width:0}.cf2 .num{font-size:26px;line-height:34px;font-weight:400;white-space:nowrap}.cf2 .label{font-size:16px;line-height:22px;white-space:nowrap}.cf2 .basis{font-size:16px;line-height:22px;color:#555555;white-space:nowrap}.cf2 .track{height:5px;background:#F1E9E9;border-radius:5px;margin-top:9px;overflow:hidden}.cf2 .foot{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;padding-top:9px;margin-top:10px}</style><div class='cf2'><div class='cap'>OFFERS NOT ACCEPTED</div><div class='value'>" & IF(ISBLANK(Gap),"—",FORMAT(Gap,"#,0","en-US")) & "</div><div class='evidence'>" & FORMAT([Accepted Offers],"#,0","en-US") & " accepted / " & FORMAT([Offers],"#,0","en-US") & " offers" & "</div><div class='mom'>" & "" & "</div><div class='context'>" & IF(ISBLANK(DIVIDE(Gap,[Offers])),"No supported offer comparison.",FORMAT(DIVIDE(Gap,[Offers]),"0.0%","en-US") & " of offers were not reported accepted in the selected close-date scope.") & "</div></div>"
+
+MEASURE 'Recruitment Measures'[Light - KPI Story - Investment Left HTML] =
+    "<style>.cf2{height:208px;box-sizing:border-box;padding:14px 18px;background:#FFFFFF;border-radius:0px;font-family:Segoe UI,Arial;color:#15173D;overflow:hidden}.cf2 *{box-sizing:border-box}.cf2 .cap{font-size:16px;line-height:22px;font-weight:600;letter-spacing:.5px}.cf2 .value{font-size:32px;line-height:40px;font-weight:400;margin-top:8px}.cf2 .evidence{font-size:16px;line-height:22px;color:#555555}.cf2 .mom:empty{display:none}.cf2 .mom{height:22px;margin-top:2px}.cf2 .context{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;margin-top:7px;padding-top:8px}.cf2 .subtitle{font-style:italic;font-size:16px;line-height:22px;color:#555555;margin-top:2px}.cf2 .steps{display:flex;gap:14px;margin-top:16px}.cf2 .step{flex:1;min-width:0}.cf2 .num{font-size:26px;line-height:34px;font-weight:400;white-space:nowrap}.cf2 .label{font-size:16px;line-height:22px;white-space:nowrap}.cf2 .basis{font-size:16px;line-height:22px;color:#555555;white-space:nowrap}.cf2 .track{height:5px;background:#F1E9E9;border-radius:5px;margin-top:9px;overflow:hidden}.cf2 .foot{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;padding-top:9px;margin-top:10px}</style><div class='cf2'><div class='cap'>COST PER REPORTED HIRE</div><div class='value'>" & IF(ISBLANK([Cost per Hire]),"—",FORMAT([Cost per Hire],"€#,0","en-US")) & "</div><div class='evidence'>" & FORMAT(DIVIDE([Recruitment Spend],1000000),"€0.00","en-US") & "m spend / " & FORMAT([Reported Hires],"#,0","en-US") & " hires" & "</div><div class='mom'>" & COALESCE([Light - UI - MoM Cost per Hire HTML],"") & "</div><div class='context'>" & "Observed recruitment spend divided by reported hires; not an ROI measure." & "</div></div>"
+
+MEASURE 'Recruitment Measures'[Light - KPI Story - Investment Center HTML] =
+    "<style>.cf2{height:208px;box-sizing:border-box;padding:14px 18px;background:#FFFFFF;border-radius:0px;font-family:Segoe UI,Arial;color:#15173D;overflow:hidden}.cf2 *{box-sizing:border-box}.cf2 .cap{font-size:16px;line-height:22px;font-weight:600;letter-spacing:.5px}.cf2 .value{font-size:32px;line-height:40px;font-weight:400;margin-top:8px}.cf2 .evidence{font-size:16px;line-height:22px;color:#555555}.cf2 .mom:empty{display:none}.cf2 .mom{height:22px;margin-top:2px}.cf2 .context{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;margin-top:7px;padding-top:8px}.cf2 .subtitle{font-style:italic;font-size:16px;line-height:22px;color:#555555;margin-top:2px}.cf2 .steps{display:flex;gap:14px;margin-top:16px}.cf2 .step{flex:1;min-width:0}.cf2 .num{font-size:26px;line-height:34px;font-weight:400;white-space:nowrap}.cf2 .label{font-size:16px;line-height:22px;white-space:nowrap}.cf2 .basis{font-size:16px;line-height:22px;color:#555555;white-space:nowrap}.cf2 .track{height:5px;background:#F1E9E9;border-radius:5px;margin-top:9px;overflow:hidden}.cf2 .foot{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;padding-top:9px;margin-top:10px}.cf2 .cap{padding-right:160px}.cf2 .subtitle{font-style:italic;padding-right:160px}.cf2 .foot{font-style:italic;white-space:normal}</style><div class='cf2'><div class='cap'>RECRUITMENT COST MIX</div><div class='subtitle'>Where is the selected recruitment spend concentrated?</div><div class='steps'>" & "<div class='step'><div class='num'>" & IF(ISBLANK([Advertising Cost]),"—",FORMAT([Advertising Cost],"€#,0","en-US")) & "</div><div class='label'><span style='color:#982598'>●</span> Advertising</div><div class='basis'>" & IF(ISBLANK([Advertising Cost Share]),"—",FORMAT([Advertising Cost Share],"0.0%","en-US")) & " of spend</div></div>" & "<div class='step'><div class='num'>" & IF(ISBLANK([Agency Fees]),"—",FORMAT([Agency Fees],"€#,0","en-US")) & "</div><div class='label'><span style='color:#15173D'>●</span> Agency fees</div><div class='basis'>" & IF(ISBLANK([Agency Fees Share]),"—",FORMAT([Agency Fees Share],"0.0%","en-US")) & " of spend</div></div>" & "<div class='step'><div class='num'>" & IF(ISBLANK([Referral Bonuses]),"—",FORMAT([Referral Bonuses],"€#,0","en-US")) & "</div><div class='label'><span style='color:#E491C9'>●</span> Referrals</div><div class='basis'>" & IF(ISBLANK([Referral Bonuses Share]),"—",FORMAT([Referral Bonuses Share],"0.0%","en-US")) & " of spend</div></div>" & "<div class='step'><div class='num'>" & IF(ISBLANK([Internal Recruitment Cost]),"—",FORMAT([Internal Recruitment Cost],"€#,0","en-US")) & "</div><div class='label'><span style='color:#BC69AE'>●</span> Internal</div><div class='basis'>" & IF(ISBLANK([Internal Recruitment Cost Share]),"—",FORMAT([Internal Recruitment Cost Share],"0.0%","en-US")) & " of spend</div></div>" & "</div><div class='foot'>" & "Cost shares describe investment composition; they do not establish provider effectiveness." & "</div></div>"
+
+MEASURE 'Recruitment Measures'[Light - KPI Story - Investment Right HTML] =
+    "<style>.cf2{height:208px;box-sizing:border-box;padding:14px 18px;background:#FFFFFF;border-radius:0px;font-family:Segoe UI,Arial;color:#15173D;overflow:hidden}.cf2 *{box-sizing:border-box}.cf2 .cap{font-size:16px;line-height:22px;font-weight:600;letter-spacing:.5px}.cf2 .value{font-size:32px;line-height:40px;font-weight:400;margin-top:8px}.cf2 .evidence{font-size:16px;line-height:22px;color:#555555}.cf2 .mom:empty{display:none}.cf2 .mom{height:22px;margin-top:2px}.cf2 .context{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;margin-top:7px;padding-top:8px}.cf2 .subtitle{font-style:italic;font-size:16px;line-height:22px;color:#555555;margin-top:2px}.cf2 .steps{display:flex;gap:14px;margin-top:16px}.cf2 .step{flex:1;min-width:0}.cf2 .num{font-size:26px;line-height:34px;font-weight:400;white-space:nowrap}.cf2 .label{font-size:16px;line-height:22px;white-space:nowrap}.cf2 .basis{font-size:16px;line-height:22px;color:#555555;white-space:nowrap}.cf2 .track{height:5px;background:#F1E9E9;border-radius:5px;margin-top:9px;overflow:hidden}.cf2 .foot{font-style:italic;font-size:16px;line-height:22px;color:#555555;border-top:1px solid #F1E9E9;padding-top:9px;margin-top:10px}</style><div class='cf2'><div class='cap'>COST PER QUALIFIED</div><div class='value'>" & IF(ISBLANK([Cost per Qualified Applicant]),"—",FORMAT([Cost per Qualified Applicant],"€#,0.00","en-US")) & "</div><div class='evidence'>" & "Recruitment spend / qualified applicants" & "</div><div class='mom'>" & "" & "</div><div class='context'>" & FORMAT([Cost per Applicant],"€#,0.00","en-US") & " per applicant · " & FORMAT([Cost per Interviewed Candidate],"€#,0.00","en-US") & " per interview." & "</div></div>"
+
+MEASURE 'Recruitment Measures'[Light - Tooltip - Provider Summary HTML] =
+    VAR ProviderName=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SELECTEDVALUE(DimChannel[Provider],"Provider summary"),"&","&amp;"),"<","&lt;"),">","&gt;")
+    VAR Score=[Average Performance Score]
+    VAR Q=[90-Day Probation Pass Rate]
+    VAR R=[180-Day Retention Rate]
+    RETURN "<div style='font-family:Segoe UI;color:#222831;background:#FFFFFF;padding:10px 12px;width:260px;height:140px;box-sizing:border-box;border:1px solid #DFD4E0;border-radius:10px'><div style='font-size:14px;line-height:18px;font-weight:600;margin-bottom:6px'>" & ProviderName & "</div><div style='font-size:12px;line-height:20px'>Performance: <b>" & IF(ISBLANK(Score),"Not assessed",FORMAT(Score,"0.00") & " / 5") & "</b> · " & FORMAT([Performance Rated Hires],"#,0") & " rated</div><div style='font-size:12px;line-height:20px'>90d pass: <b>" & IF(ISBLANK(Q),"N/A",FORMAT(Q,"0.0%")) & "</b> · " & FORMAT([90-Day Eligible Hires],"#,0") & " eligible</div><div style='font-size:12px;line-height:20px'>180d retained: <b>" & IF(ISBLANK(R),"N/A",FORMAT(R,"0.0%")) & "</b> · " & FORMAT([180-Day Eligible Hires],"#,0") & " eligible</div><div style='font-size:12px;line-height:20px'>Cost per hire: <b>" & IF(ISBLANK([Cost per Hire]),"N/A",FORMAT([Cost per Hire],"€#,0.00")) & "</b></div></div>"
+
+MEASURE 'Recruitment Measures'[Light - UI - MoM Hires HTML] =
+    VAR SelectedStartDate=MIN(DimDate[Date])
+    VAR SelectedEndDate=MAX(DimDate[Date])
+    VAR MonthStart=DATE(YEAR(SelectedEndDate),MONTH(SelectedEndDate),1)
+    VAR MonthEnd=EOMONTH(SelectedEndDate,0)
+    VAR FullMonth=ISCROSSFILTERED(DimDate[Date]) && HASONEVALUE(DimDate[YearMonth]) && SelectedStartDate=MonthStart && SelectedEndDate=MonthEnd && COUNTROWS(VALUES(DimDate[Date]))=DAY(MonthEnd)
+    VAR PriorStart=EOMONTH(MonthStart,-2)+1
+    VAR PriorEnd=EOMONTH(MonthStart,-1)
+    VAR CalendarStart=CALCULATE(MIN(DimDate[Date]),REMOVEFILTERS(DimDate))
+    VAR DataEnd=CALCULATE(MAX(FactRecruitment[CloseDate]),REMOVEFILTERS())
+    VAR CurrentRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR CurrentValue=CALCULATE([Reported Hires],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorValue=CALCULATE([Reported Hires],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR Valid=FullMonth && PriorStart>=CalendarStart && MonthEnd<=DataEnd && CurrentRows>0 && PriorRows>0 && NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue) && PriorValue<>0
+    VAR RawChange=CurrentValue-PriorValue
+    VAR Movement=IF(ABS(RawChange)<0.0000000001,0,SIGN(RawChange))
+    VAR DisplayChange=DIVIDE(RawChange,ABS(PriorValue))
+    VAR ChangeText=IF(Movement<>0 && ABS(DisplayChange)<0.0005,"<0.1%",IF(Movement>0,"+","") & FORMAT(DisplayChange,"0.0%","en-US") & "")
+    VAR Favourability=Movement*1
+    VAR Ink=SWITCH(TRUE(),Favourability>0,"#2B8069",Favourability<0,"#B6465E","#59636D")
+    VAR Arrow=SWITCH(Movement,1,"M3 15 H8 Q11 15 13 12 L21 4 M15 4 H21 V10",-1,"M3 3 H8 Q11 3 13 6 L21 14 M15 14 H21 V8","M3 9 H21 M16 4 L21 9 L16 14")
+    VAR Periods=FORMAT(MonthStart,"MMM yyyy","en-US") & " vs " & FORMAT(PriorStart,"MMM yyyy","en-US")
+    RETURN IF(Valid,"<div class='rec-mom' title='" & Periods & "' style='display:flex;align-items:center;gap:5px;font-family:Segoe UI,Arial;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;color:" & Ink & "!important'><svg xmlns='http://www.w3.org/2000/svg' width='18' height='15' viewBox='0 0 24 18' aria-hidden='true' style='flex:none;display:block'><path d='" & Arrow & "' fill='none' stroke='" & Ink & "' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg><span style='color:" & Ink & "!important'>" & ChangeText & " MoM</span></div>",BLANK())
+
+MEASURE 'Recruitment Measures'[Light - UI - MoM Spend HTML] =
+    VAR SelectedStartDate=MIN(DimDate[Date])
+    VAR SelectedEndDate=MAX(DimDate[Date])
+    VAR MonthStart=DATE(YEAR(SelectedEndDate),MONTH(SelectedEndDate),1)
+    VAR MonthEnd=EOMONTH(SelectedEndDate,0)
+    VAR FullMonth=ISCROSSFILTERED(DimDate[Date]) && HASONEVALUE(DimDate[YearMonth]) && SelectedStartDate=MonthStart && SelectedEndDate=MonthEnd && COUNTROWS(VALUES(DimDate[Date]))=DAY(MonthEnd)
+    VAR PriorStart=EOMONTH(MonthStart,-2)+1
+    VAR PriorEnd=EOMONTH(MonthStart,-1)
+    VAR CalendarStart=CALCULATE(MIN(DimDate[Date]),REMOVEFILTERS(DimDate))
+    VAR DataEnd=CALCULATE(MAX(FactRecruitment[CloseDate]),REMOVEFILTERS())
+    VAR CurrentRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR CurrentValue=CALCULATE([Recruitment Spend],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorValue=CALCULATE([Recruitment Spend],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR Valid=FullMonth && PriorStart>=CalendarStart && MonthEnd<=DataEnd && CurrentRows>0 && PriorRows>0 && NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue) && PriorValue<>0
+    VAR RawChange=CurrentValue-PriorValue
+    VAR Movement=IF(ABS(RawChange)<0.0000000001,0,SIGN(RawChange))
+    VAR DisplayChange=DIVIDE(RawChange,ABS(PriorValue))
+    VAR ChangeText=IF(Movement<>0 && ABS(DisplayChange)<0.0005,"<0.1%",IF(Movement>0,"+","") & FORMAT(DisplayChange,"0.0%","en-US") & "")
+    VAR Favourability=Movement*0
+    VAR Ink=SWITCH(TRUE(),Favourability>0,"#59636D",Favourability<0,"#59636D","#59636D")
+    VAR Arrow=SWITCH(Movement,1,"M3 15 H8 Q11 15 13 12 L21 4 M15 4 H21 V10",-1,"M3 3 H8 Q11 3 13 6 L21 14 M15 14 H21 V8","M3 9 H21 M16 4 L21 9 L16 14")
+    VAR Periods=FORMAT(MonthStart,"MMM yyyy","en-US") & " vs " & FORMAT(PriorStart,"MMM yyyy","en-US")
+    RETURN IF(Valid,"<div class='rec-mom' title='" & Periods & " | Neutral spend movement; not an efficiency verdict' style='display:flex;align-items:center;gap:5px;font-family:Segoe UI,Arial;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;color:" & Ink & "!important'><svg xmlns='http://www.w3.org/2000/svg' width='18' height='15' viewBox='0 0 24 18' aria-hidden='true' style='flex:none;display:block'><path d='" & Arrow & "' fill='none' stroke='#59636D' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg><span style='color:" & Ink & "!important'>" & ChangeText & " MoM</span></div>",BLANK())
+
+MEASURE 'Recruitment Measures'[Light - UI - MoM Cost per Hire HTML] =
+    VAR SelectedStartDate=MIN(DimDate[Date])
+    VAR SelectedEndDate=MAX(DimDate[Date])
+    VAR MonthStart=DATE(YEAR(SelectedEndDate),MONTH(SelectedEndDate),1)
+    VAR MonthEnd=EOMONTH(SelectedEndDate,0)
+    VAR FullMonth=ISCROSSFILTERED(DimDate[Date]) && HASONEVALUE(DimDate[YearMonth]) && SelectedStartDate=MonthStart && SelectedEndDate=MonthEnd && COUNTROWS(VALUES(DimDate[Date]))=DAY(MonthEnd)
+    VAR PriorStart=EOMONTH(MonthStart,-2)+1
+    VAR PriorEnd=EOMONTH(MonthStart,-1)
+    VAR CalendarStart=CALCULATE(MIN(DimDate[Date]),REMOVEFILTERS(DimDate))
+    VAR DataEnd=CALCULATE(MAX(FactRecruitment[CloseDate]),REMOVEFILTERS())
+    VAR CurrentRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR CurrentValue=CALCULATE([Cost per Hire],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorValue=CALCULATE([Cost per Hire],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR Valid=FullMonth && PriorStart>=CalendarStart && MonthEnd<=DataEnd && CurrentRows>0 && PriorRows>0 && NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue) && PriorValue<>0
+    VAR RawChange=CurrentValue-PriorValue
+    VAR Movement=IF(ABS(RawChange)<0.0000000001,0,SIGN(RawChange))
+    VAR DisplayChange=DIVIDE(RawChange,ABS(PriorValue))
+    VAR ChangeText=IF(Movement<>0 && ABS(DisplayChange)<0.0005,"<0.1%",IF(Movement>0,"+","") & FORMAT(DisplayChange,"0.0%","en-US") & "")
+    VAR Favourability=Movement*-1
+    VAR Ink=SWITCH(TRUE(),Favourability>0,"#2B8069",Favourability<0,"#B6465E","#59636D")
+    VAR Arrow=SWITCH(Movement,1,"M3 15 H8 Q11 15 13 12 L21 4 M15 4 H21 V10",-1,"M3 3 H8 Q11 3 13 6 L21 14 M15 14 H21 V8","M3 9 H21 M16 4 L21 9 L16 14")
+    VAR Periods=FORMAT(MonthStart,"MMM yyyy","en-US") & " vs " & FORMAT(PriorStart,"MMM yyyy","en-US")
+    RETURN IF(Valid,"<div class='rec-mom' title='" & Periods & "' style='display:flex;align-items:center;gap:5px;font-family:Segoe UI,Arial;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;color:" & Ink & "!important'><svg xmlns='http://www.w3.org/2000/svg' width='18' height='15' viewBox='0 0 24 18' aria-hidden='true' style='flex:none;display:block'><path d='" & Arrow & "' fill='none' stroke='" & Ink & "' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg><span style='color:" & Ink & "!important'>" & ChangeText & " MoM</span></div>",BLANK())
+
+MEASURE 'Recruitment Measures'[Light - UI - MoM Retention HTML] =
+    VAR SelectedStartDate=MIN(DimDate[Date])
+    VAR SelectedEndDate=MAX(DimDate[Date])
+    VAR MonthStart=DATE(YEAR(SelectedEndDate),MONTH(SelectedEndDate),1)
+    VAR MonthEnd=EOMONTH(SelectedEndDate,0)
+    VAR FullMonth=ISCROSSFILTERED(DimDate[Date]) && HASONEVALUE(DimDate[YearMonth]) && SelectedStartDate=MonthStart && SelectedEndDate=MonthEnd && COUNTROWS(VALUES(DimDate[Date]))=DAY(MonthEnd)
+    VAR PriorStart=EOMONTH(MonthStart,-2)+1
+    VAR PriorEnd=EOMONTH(MonthStart,-1)
+    VAR CalendarStart=CALCULATE(MIN(DimDate[Date]),REMOVEFILTERS(DimDate))
+    VAR DataEnd=CALCULATE(MAX(FactRecruitment[CloseDate]),REMOVEFILTERS())
+    VAR CurrentRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR CurrentValue=CALCULATE([180-Day Retention Rate],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorValue=CALCULATE([180-Day Retention Rate],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR Valid=FullMonth && PriorStart>=CalendarStart && MonthEnd<=DataEnd && CurrentRows>0 && PriorRows>0 && NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue)
+    VAR RawChange=CurrentValue-PriorValue
+    VAR Movement=IF(ABS(RawChange)<0.0000000001,0,SIGN(RawChange))
+    VAR DisplayChange=RawChange*100
+    VAR ChangeText=IF(Movement<>0 && ABS(DisplayChange)<0.05,"<0.1 pp",IF(Movement>0,"+","") & FORMAT(DisplayChange,"0.0","en-US") & " pp")
+    VAR Favourability=Movement*1
+    VAR Ink=SWITCH(TRUE(),Favourability>0,"#2B8069",Favourability<0,"#B6465E","#59636D")
+    VAR Arrow=SWITCH(Movement,1,"M3 15 H8 Q11 15 13 12 L21 4 M15 4 H21 V10",-1,"M3 3 H8 Q11 3 13 6 L21 14 M15 14 H21 V8","M3 9 H21 M16 4 L21 9 L16 14")
+    VAR Periods=FORMAT(MonthStart,"MMM yyyy","en-US") & " vs " & FORMAT(PriorStart,"MMM yyyy","en-US")
+    RETURN IF(Valid,"<div class='rec-mom' title='" & Periods & "' style='display:flex;align-items:center;gap:5px;font-family:Segoe UI,Arial;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;color:" & Ink & "!important'><svg xmlns='http://www.w3.org/2000/svg' width='18' height='15' viewBox='0 0 24 18' aria-hidden='true' style='flex:none;display:block'><path d='" & Arrow & "' fill='none' stroke='" & Ink & "' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg><span style='color:" & Ink & "!important'>" & ChangeText & " MoM</span></div>",BLANK())
+
+MEASURE 'Recruitment Measures'[Light - UI - MoM Quality HTML] =
+    VAR SelectedStartDate=MIN(DimDate[Date])
+    VAR SelectedEndDate=MAX(DimDate[Date])
+    VAR MonthStart=DATE(YEAR(SelectedEndDate),MONTH(SelectedEndDate),1)
+    VAR MonthEnd=EOMONTH(SelectedEndDate,0)
+    VAR FullMonth=ISCROSSFILTERED(DimDate[Date]) && HASONEVALUE(DimDate[YearMonth]) && SelectedStartDate=MonthStart && SelectedEndDate=MonthEnd && COUNTROWS(VALUES(DimDate[Date]))=DAY(MonthEnd)
+    VAR PriorStart=EOMONTH(MonthStart,-2)+1
+    VAR PriorEnd=EOMONTH(MonthStart,-1)
+    VAR CalendarStart=CALCULATE(MIN(DimDate[Date]),REMOVEFILTERS(DimDate))
+    VAR DataEnd=CALCULATE(MAX(FactRecruitment[CloseDate]),REMOVEFILTERS())
+    VAR CurrentRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR CurrentValue=CALCULATE([90-Day Probation Pass Rate],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorValue=CALCULATE([90-Day Probation Pass Rate],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR Valid=FullMonth && PriorStart>=CalendarStart && MonthEnd<=DataEnd && CurrentRows>0 && PriorRows>0 && NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue)
+    VAR RawChange=CurrentValue-PriorValue
+    VAR Movement=IF(ABS(RawChange)<0.0000000001,0,SIGN(RawChange))
+    VAR DisplayChange=RawChange*100
+    VAR ChangeText=IF(Movement<>0 && ABS(DisplayChange)<0.05,"<0.1 pp",IF(Movement>0,"+","") & FORMAT(DisplayChange,"0.0","en-US") & " pp")
+    VAR Favourability=Movement*1
+    VAR Ink=SWITCH(TRUE(),Favourability>0,"#2B8069",Favourability<0,"#B6465E","#59636D")
+    VAR Arrow=SWITCH(Movement,1,"M3 15 H8 Q11 15 13 12 L21 4 M15 4 H21 V10",-1,"M3 3 H8 Q11 3 13 6 L21 14 M15 14 H21 V8","M3 9 H21 M16 4 L21 9 L16 14")
+    VAR Periods=FORMAT(MonthStart,"MMM yyyy","en-US") & " vs " & FORMAT(PriorStart,"MMM yyyy","en-US")
+    RETURN IF(Valid,"<div class='rec-mom' title='" & Periods & "' style='display:flex;align-items:center;gap:5px;font-family:Segoe UI,Arial;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;color:" & Ink & "!important'><svg xmlns='http://www.w3.org/2000/svg' width='18' height='15' viewBox='0 0 24 18' aria-hidden='true' style='flex:none;display:block'><path d='" & Arrow & "' fill='none' stroke='" & Ink & "' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg><span style='color:" & Ink & "!important'>" & ChangeText & " MoM</span></div>",BLANK())
+
+MEASURE 'Recruitment Measures'[Light - UI - MoM Performance HTML] =
+    VAR SelectedStartDate=MIN(DimDate[Date])
+    VAR SelectedEndDate=MAX(DimDate[Date])
+    VAR MonthStart=DATE(YEAR(SelectedEndDate),MONTH(SelectedEndDate),1)
+    VAR MonthEnd=EOMONTH(SelectedEndDate,0)
+    VAR FullMonth=ISCROSSFILTERED(DimDate[Date]) && HASONEVALUE(DimDate[YearMonth]) && SelectedStartDate=MonthStart && SelectedEndDate=MonthEnd && COUNTROWS(VALUES(DimDate[Date]))=DAY(MonthEnd)
+    VAR PriorStart=EOMONTH(MonthStart,-2)+1
+    VAR PriorEnd=EOMONTH(MonthStart,-1)
+    VAR CalendarStart=CALCULATE(MIN(DimDate[Date]),REMOVEFILTERS(DimDate))
+    VAR DataEnd=CALCULATE(MAX(FactRecruitment[CloseDate]),REMOVEFILTERS())
+    VAR CurrentRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR CurrentValue=CALCULATE([Average Performance Score],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorValue=CALCULATE([Average Performance Score],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR Valid=FullMonth && PriorStart>=CalendarStart && MonthEnd<=DataEnd && CurrentRows>0 && PriorRows>0 && NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue)
+    VAR RawChange=CurrentValue-PriorValue
+    VAR Movement=IF(ABS(RawChange)<0.0000000001,0,SIGN(RawChange))
+    VAR DisplayChange=RawChange
+    VAR ChangeText=IF(Movement<>0 && ABS(DisplayChange)<0.005,"<0.01 pts",IF(Movement>0,"+","") & FORMAT(DisplayChange,"0.00","en-US") & " pts")
+    VAR Favourability=Movement*1
+    VAR Ink=SWITCH(TRUE(),Favourability>0,"#2B8069",Favourability<0,"#B6465E","#59636D")
+    VAR Arrow=SWITCH(Movement,1,"M3 15 H8 Q11 15 13 12 L21 4 M15 4 H21 V10",-1,"M3 3 H8 Q11 3 13 6 L21 14 M15 14 H21 V8","M3 9 H21 M16 4 L21 9 L16 14")
+    VAR Periods=FORMAT(MonthStart,"MMM yyyy","en-US") & " vs " & FORMAT(PriorStart,"MMM yyyy","en-US")
+    RETURN IF(Valid,"<div class='rec-mom' title='" & Periods & "' style='display:flex;align-items:center;gap:5px;font-family:Segoe UI,Arial;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;color:" & Ink & "!important'><svg xmlns='http://www.w3.org/2000/svg' width='18' height='15' viewBox='0 0 24 18' aria-hidden='true' style='flex:none;display:block'><path d='" & Arrow & "' fill='none' stroke='" & Ink & "' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg><span style='color:" & Ink & "!important'>" & ChangeText & " MoM</span></div>",BLANK())
+
+MEASURE 'Recruitment Measures'[Light - UI - MoM 90d Readiness HTML] =
+    VAR SelectedStartDate=MIN(DimDate[Date])
+    VAR SelectedEndDate=MAX(DimDate[Date])
+    VAR MonthStart=DATE(YEAR(SelectedEndDate),MONTH(SelectedEndDate),1)
+    VAR MonthEnd=EOMONTH(SelectedEndDate,0)
+    VAR FullMonth=ISCROSSFILTERED(DimDate[Date]) && HASONEVALUE(DimDate[YearMonth]) && SelectedStartDate=MonthStart && SelectedEndDate=MonthEnd && COUNTROWS(VALUES(DimDate[Date]))=DAY(MonthEnd)
+    VAR PriorStart=EOMONTH(MonthStart,-2)+1
+    VAR PriorEnd=EOMONTH(MonthStart,-1)
+    VAR CalendarStart=CALCULATE(MIN(DimDate[Date]),REMOVEFILTERS(DimDate))
+    VAR DataEnd=CALCULATE(MAX(FactRecruitment[CloseDate]),REMOVEFILTERS())
+    VAR CurrentRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR CurrentValue=CALCULATE([90-Day Cohort Coverage],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorValue=CALCULATE([90-Day Cohort Coverage],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR Valid=FullMonth && PriorStart>=CalendarStart && MonthEnd<=DataEnd && CurrentRows>0 && PriorRows>0 && NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue)
+    VAR RawChange=CurrentValue-PriorValue
+    VAR Movement=IF(ABS(RawChange)<0.0000000001,0,SIGN(RawChange))
+    VAR DisplayChange=RawChange*100
+    VAR ChangeText=IF(Movement<>0 && ABS(DisplayChange)<0.05,"<0.1 pp",IF(Movement>0,"+","") & FORMAT(DisplayChange,"0.0","en-US") & " pp")
+    VAR Favourability=Movement*0
+    VAR Ink=SWITCH(TRUE(),Favourability>0,"#59636D",Favourability<0,"#59636D","#59636D")
+    VAR Arrow=SWITCH(Movement,1,"M3 15 H8 Q11 15 13 12 L21 4 M15 4 H21 V10",-1,"M3 3 H8 Q11 3 13 6 L21 14 M15 14 H21 V8","M3 9 H21 M16 4 L21 9 L16 14")
+    VAR Periods=FORMAT(MonthStart,"MMM yyyy","en-US") & " vs " & FORMAT(PriorStart,"MMM yyyy","en-US")
+    RETURN IF(Valid,"<div class='rec-mom' title='" & Periods & "' style='display:flex;align-items:center;gap:5px;font-family:Segoe UI,Arial;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;color:" & Ink & "!important'><svg xmlns='http://www.w3.org/2000/svg' width='18' height='15' viewBox='0 0 24 18' aria-hidden='true' style='flex:none;display:block'><path d='" & Arrow & "' fill='none' stroke='" & Ink & "' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg><span style='color:" & Ink & "!important'>" & ChangeText & " MoM</span></div>",BLANK())
+
+MEASURE 'Recruitment Measures'[Light - UI - MoM 180d Readiness HTML] =
+    VAR SelectedStartDate=MIN(DimDate[Date])
+    VAR SelectedEndDate=MAX(DimDate[Date])
+    VAR MonthStart=DATE(YEAR(SelectedEndDate),MONTH(SelectedEndDate),1)
+    VAR MonthEnd=EOMONTH(SelectedEndDate,0)
+    VAR FullMonth=ISCROSSFILTERED(DimDate[Date]) && HASONEVALUE(DimDate[YearMonth]) && SelectedStartDate=MonthStart && SelectedEndDate=MonthEnd && COUNTROWS(VALUES(DimDate[Date]))=DAY(MonthEnd)
+    VAR PriorStart=EOMONTH(MonthStart,-2)+1
+    VAR PriorEnd=EOMONTH(MonthStart,-1)
+    VAR CalendarStart=CALCULATE(MIN(DimDate[Date]),REMOVEFILTERS(DimDate))
+    VAR DataEnd=CALCULATE(MAX(FactRecruitment[CloseDate]),REMOVEFILTERS())
+    VAR CurrentRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR CurrentValue=CALCULATE([180-Day Cohort Coverage],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorValue=CALCULATE([180-Day Cohort Coverage],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR Valid=FullMonth && PriorStart>=CalendarStart && MonthEnd<=DataEnd && CurrentRows>0 && PriorRows>0 && NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue)
+    VAR RawChange=CurrentValue-PriorValue
+    VAR Movement=IF(ABS(RawChange)<0.0000000001,0,SIGN(RawChange))
+    VAR DisplayChange=RawChange*100
+    VAR ChangeText=IF(Movement<>0 && ABS(DisplayChange)<0.05,"<0.1 pp",IF(Movement>0,"+","") & FORMAT(DisplayChange,"0.0","en-US") & " pp")
+    VAR Favourability=Movement*0
+    VAR Ink=SWITCH(TRUE(),Favourability>0,"#59636D",Favourability<0,"#59636D","#59636D")
+    VAR Arrow=SWITCH(Movement,1,"M3 15 H8 Q11 15 13 12 L21 4 M15 4 H21 V10",-1,"M3 3 H8 Q11 3 13 6 L21 14 M15 14 H21 V8","M3 9 H21 M16 4 L21 9 L16 14")
+    VAR Periods=FORMAT(MonthStart,"MMM yyyy","en-US") & " vs " & FORMAT(PriorStart,"MMM yyyy","en-US")
+    RETURN IF(Valid,"<div class='rec-mom' title='" & Periods & "' style='display:flex;align-items:center;gap:5px;font-family:Segoe UI,Arial;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;color:" & Ink & "!important'><svg xmlns='http://www.w3.org/2000/svg' width='18' height='15' viewBox='0 0 24 18' aria-hidden='true' style='flex:none;display:block'><path d='" & Arrow & "' fill='none' stroke='" & Ink & "' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg><span style='color:" & Ink & "!important'>" & ChangeText & " MoM</span></div>",BLANK())
+
+MEASURE 'Recruitment Measures'[Light - UI - MoM Applicant Conversion HTML] =
+    VAR SelectedStartDate=MIN(DimDate[Date])
+    VAR SelectedEndDate=MAX(DimDate[Date])
+    VAR MonthStart=DATE(YEAR(SelectedEndDate),MONTH(SelectedEndDate),1)
+    VAR MonthEnd=EOMONTH(SelectedEndDate,0)
+    VAR FullMonth=ISCROSSFILTERED(DimDate[Date]) && HASONEVALUE(DimDate[YearMonth]) && SelectedStartDate=MonthStart && SelectedEndDate=MonthEnd && COUNTROWS(VALUES(DimDate[Date]))=DAY(MonthEnd)
+    VAR PriorStart=EOMONTH(MonthStart,-2)+1
+    VAR PriorEnd=EOMONTH(MonthStart,-1)
+    VAR CalendarStart=CALCULATE(MIN(DimDate[Date]),REMOVEFILTERS(DimDate))
+    VAR DataEnd=CALCULATE(MAX(FactRecruitment[CloseDate]),REMOVEFILTERS())
+    VAR CurrentRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR CurrentValue=CALCULATE([Applicant to Hire Rate],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorValue=CALCULATE([Applicant to Hire Rate],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR Valid=FullMonth && PriorStart>=CalendarStart && MonthEnd<=DataEnd && CurrentRows>0 && PriorRows>0 && NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue)
+    VAR RawChange=CurrentValue-PriorValue
+    VAR Movement=IF(ABS(RawChange)<0.0000000001,0,SIGN(RawChange))
+    VAR DisplayChange=RawChange*100
+    VAR ChangeText=IF(Movement<>0 && ABS(DisplayChange)<0.05,"<0.1 pp",IF(Movement>0,"+","") & FORMAT(DisplayChange,"0.0","en-US") & " pp")
+    VAR Favourability=Movement*1
+    VAR Ink=SWITCH(TRUE(),Favourability>0,"#2B8069",Favourability<0,"#B6465E","#59636D")
+    VAR Arrow=SWITCH(Movement,1,"M3 15 H8 Q11 15 13 12 L21 4 M15 4 H21 V10",-1,"M3 3 H8 Q11 3 13 6 L21 14 M15 14 H21 V8","M3 9 H21 M16 4 L21 9 L16 14")
+    VAR Periods=FORMAT(MonthStart,"MMM yyyy","en-US") & " vs " & FORMAT(PriorStart,"MMM yyyy","en-US")
+    RETURN IF(Valid,"<div class='rec-mom' title='" & Periods & "' style='display:flex;align-items:center;gap:5px;font-family:Segoe UI,Arial;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;color:" & Ink & "!important'><svg xmlns='http://www.w3.org/2000/svg' width='18' height='15' viewBox='0 0 24 18' aria-hidden='true' style='flex:none;display:block'><path d='" & Arrow & "' fill='none' stroke='" & Ink & "' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg><span style='color:" & Ink & "!important'>" & ChangeText & " MoM</span></div>",BLANK())
+
+MEASURE 'Recruitment Measures'[Light - UI - MoM Qualified Conversion HTML] =
+    VAR SelectedStartDate=MIN(DimDate[Date])
+    VAR SelectedEndDate=MAX(DimDate[Date])
+    VAR MonthStart=DATE(YEAR(SelectedEndDate),MONTH(SelectedEndDate),1)
+    VAR MonthEnd=EOMONTH(SelectedEndDate,0)
+    VAR FullMonth=ISCROSSFILTERED(DimDate[Date]) && HASONEVALUE(DimDate[YearMonth]) && SelectedStartDate=MonthStart && SelectedEndDate=MonthEnd && COUNTROWS(VALUES(DimDate[Date]))=DAY(MonthEnd)
+    VAR PriorStart=EOMONTH(MonthStart,-2)+1
+    VAR PriorEnd=EOMONTH(MonthStart,-1)
+    VAR CalendarStart=CALCULATE(MIN(DimDate[Date]),REMOVEFILTERS(DimDate))
+    VAR DataEnd=CALCULATE(MAX(FactRecruitment[CloseDate]),REMOVEFILTERS())
+    VAR CurrentRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorRows=CALCULATE([Campaign Provider Contributions],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR CurrentValue=CALCULATE([Qualified Applicant to Hire Rate],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],MonthStart,MonthEnd))
+    VAR PriorValue=CALCULATE([Qualified Applicant to Hire Rate],REMOVEFILTERS(DimDate),DATESBETWEEN(DimDate[Date],PriorStart,PriorEnd))
+    VAR Valid=FullMonth && PriorStart>=CalendarStart && MonthEnd<=DataEnd && CurrentRows>0 && PriorRows>0 && NOT ISBLANK(CurrentValue) && NOT ISBLANK(PriorValue)
+    VAR RawChange=CurrentValue-PriorValue
+    VAR Movement=IF(ABS(RawChange)<0.0000000001,0,SIGN(RawChange))
+    VAR DisplayChange=RawChange*100
+    VAR ChangeText=IF(Movement<>0 && ABS(DisplayChange)<0.05,"<0.1 pp",IF(Movement>0,"+","") & FORMAT(DisplayChange,"0.0","en-US") & " pp")
+    VAR Favourability=Movement*1
+    VAR Ink=SWITCH(TRUE(),Favourability>0,"#2B8069",Favourability<0,"#B6465E","#59636D")
+    VAR Arrow=SWITCH(Movement,1,"M3 15 H8 Q11 15 13 12 L21 4 M15 4 H21 V10",-1,"M3 3 H8 Q11 3 13 6 L21 14 M15 14 H21 V8","M3 9 H21 M16 4 L21 9 L16 14")
+    VAR Periods=FORMAT(MonthStart,"MMM yyyy","en-US") & " vs " & FORMAT(PriorStart,"MMM yyyy","en-US")
+    RETURN IF(Valid,"<div class='rec-mom' title='" & Periods & "' style='display:flex;align-items:center;gap:5px;font-family:Segoe UI,Arial;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;color:" & Ink & "!important'><svg xmlns='http://www.w3.org/2000/svg' width='18' height='15' viewBox='0 0 24 18' aria-hidden='true' style='flex:none;display:block'><path d='" & Arrow & "' fill='none' stroke='" & Ink & "' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg><span style='color:" & Ink & "!important'>" & ChangeText & " MoM</span></div>",BLANK())
+
+MEASURE 'Recruitment Measures'[Light - UI - Provider Benchmark Title] =
+    VAR SupportedProviders=COALESCE(COUNTROWS(FILTER(VALUES(DimChannel[Provider]),NOT ISBLANK(CALCULATE([Mix - Cost Index])))),0)
+    VAR HasActivity=NOT ISBLANK([Recruitment Spend])
+    VAR SourceGroups=VALUES(DimChannel[ChannelGroup])
+    VAR GroupProviders=CALCULATE(DISTINCTCOUNT(DimChannel[Provider]),REMOVEFILTERS(DimChannel),TREATAS(SourceGroups,DimChannel[ChannelGroup]))
+    RETURN IF(SupportedProviders>0,"Provider peer benchmark | role/city mix",IF(NOT HasActivity,"No recruitment data in this selection","No same-group peer comparison"))
+
+MEASURE 'Recruitment Measures'[Light - UI - Provider Benchmark Subtitle] =
+    VAR SupportedProviders=COALESCE(COUNTROWS(FILTER(VALUES(DimChannel[Provider]),NOT ISBLANK(CALCULATE([Mix - Cost Index])))),0)
+    VAR HasActivity=NOT ISBLANK([Recruitment Spend])
+    VAR SourceGroups=VALUES(DimChannel[ChannelGroup])
+    VAR GroupProviders=CALCULATE(DISTINCTCOUNT(DimChannel[Provider]),REMOVEFILTERS(DimChannel),TREATAS(SourceGroups,DimChannel[ChannelGroup]))
+    RETURN IF(SupportedProviders>0,"Matched peer cost = 1.00×; row/source selections leave peer context visible.",IF(NOT HasActivity,"Change the date/source filters or reset the page.",IF(GroupProviders<2,"This source has one provider. Select another source or reset.","No supported role/city peer cells. Broaden filters or reset.")))
